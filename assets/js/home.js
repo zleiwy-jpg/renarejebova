@@ -27,7 +27,26 @@
     const input = find("#daily-answer");
     const result = find(".daily-result");
     const today = new Date();
-    let index = Math.floor(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 864e5) % problems.length;
+    // Hər yeniləmədə başqa məsələ: hamısı bir dəfə göstərilməmiş heç biri təkrarlanmır.
+    const queueKey = "rena-daily-queue";
+    const takeNext = previous => {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(queueKey)) || {}; } catch {}
+      const last = previous ?? saved.last;
+      let queue = Array.isArray(saved.queue) ? saved.queue.filter(i => Number.isInteger(i) && i >= 0 && i < problems.length) : [];
+      if (!queue.length) {
+        queue = problems.map((_, i) => i);
+        for (let i = queue.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [queue[i], queue[j]] = [queue[j], queue[i]];
+        }
+        if (queue[0] === last) queue.push(queue.shift());
+      }
+      const next = queue.shift();
+      try { localStorage.setItem(queueKey, JSON.stringify({ queue, last: next })); } catch {}
+      return next;
+    };
+    let index = takeNext();
     const months = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avqust", "sentyabr", "oktyabr", "noyabr", "dekabr"];
     find(".daily-date").textContent = `${today.getDate()} ${months[today.getMonth()]}`;
 
@@ -38,6 +57,7 @@
       find(".daily-hint p").textContent = problem.hint;
       find(".daily-solution p").textContent = problem.solution;
       daily.querySelectorAll("details").forEach(item => { item.open = false; });
+      find(".daily-solution").hidden = true; // cavab yazılana qədər gizlidir
       input.value = "";
       result.textContent = "";
       result.className = "daily-result";
@@ -49,6 +69,7 @@
       const value = Number(text);
       const valid = text !== "" && Number.isFinite(value);
       const correct = valid && Math.abs(value - problems[index].answer) < 1e-9;
+      if (valid) find(".daily-solution").hidden = false;
       result.className = `daily-result ${correct ? "is-correct" : "is-wrong"}`;
       result.textContent = !valid
         ? "Cavabı rəqəmlə yaz."
@@ -56,7 +77,7 @@
     });
 
     find(".daily-next").addEventListener("click", () => {
-      index = (index + 1) % problems.length;
+      index = takeNext(index);
       find(".daily-date").textContent = "Əlavə məşq";
       show();
     });

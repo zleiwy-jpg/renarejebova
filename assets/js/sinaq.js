@@ -631,6 +631,14 @@ function finishExam(expired = false) {
   restart.addEventListener("click", startNewAttempt);
 
   resultSection.replaceChildren(symbol, title, greeting, ring, breakdown, phone, review, restart);
+  window.RenaCertificate?.attach(resultSection, {
+    name: attempt.name,
+    level: attempt.level,
+    topic: topicLabels[attempt.topic],
+    score,
+    correct,
+    total: questionCount
+  });
   quizSection.hidden = true;
   resultSection.hidden = false;
   const scoreValue = ring.querySelector(".result-score-value strong");
