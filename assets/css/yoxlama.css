@@ -1,0 +1,156 @@
+/* ---------- Tapşırıq yoxlanışı ---------- */
+.check {
+  width: min(820px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 40px 0 64px;
+  color: var(--text);
+}
+
+.check h1 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 40px); }
+.check-lead { margin: 0 0 24px; color: var(--text-muted); line-height: 1.6; }
+
+.check-form,
+.check-result {
+  padding: 22px;
+  border: 1px solid rgba(232, 230, 225, 0.14);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+}
+
+.check-uploads { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.check-drop {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1.5px dashed rgba(212, 168, 83, 0.5);
+  border-radius: 10px;
+}
+
+.check-drop label { font-weight: 600; }
+.check-drop small { color: var(--text-muted); }
+.check-drop input { width: 100%; color: var(--text-muted); font-size: 13px; }
+.check-thumbs { display: flex; flex-wrap: wrap; gap: 8px; }
+.check-thumbs img { width: 68px; height: 68px; object-fit: cover; border-radius: 6px; }
+
+.check-code { display: block; margin: 18px 0 6px; font-weight: 600; }
+
+.check-form input[name="code"] {
+  width: min(280px, 100%);
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid rgba(232, 230, 225, 0.26);
+  border-radius: 8px;
+  color: var(--text);
+  background: transparent;
+  font-size: 16px;
+}
+
+.check-consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 18px 0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.check-consent input { flex: 0 0 auto; width: 20px; height: 20px; accent-color: var(--gold); }
+.check-consent a { color: var(--gold-bright); }
+
+.check-submit {
+  min-height: 48px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--btn-primary-text);
+  background: var(--gold);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.check-submit:disabled { opacity: 0.55; cursor: default; }
+.check-status { margin: 12px 0 0; color: var(--text-muted); font-size: 14px; }
+.check-status:empty { display: none; }
+.check-status.is-error { color: #ff9c8f; }
+
+.check-result { margin-top: 22px; }
+.check-result[hidden] { display: none; }
+.check-result h2 { margin: 0 0 14px; }
+
+.check-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.check-score { margin: 0; color: var(--gold-bright); font-size: 48px; font-weight: 700; }
+.check-counts { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+
+.check-counts li {
+  min-width: 86px;
+  padding: 8px 12px;
+  border-left: 4px solid var(--mark);
+  background: rgba(232, 230, 225, 0.05);
+}
+
+.check-counts b { display: block; font-size: 20px; }
+.check-counts span { color: var(--text-muted); font-size: 12.5px; }
+
+.check .is-correct { --mark: #6fbf8b; }
+.check .is-wrong { --mark: #e8796b; }
+.check .is-blank { --mark: #9aa3b2; }
+.check .is-unclear { --mark: #d4a853; }
+
+.check-list { margin: 18px 0; padding: 0; list-style: none; }
+
+.check-item {
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border: 1px solid rgba(232, 230, 225, 0.12);
+  border-left: 4px solid var(--mark);
+  border-radius: 8px;
+}
+
+.check-item-head { display: flex; justify-content: space-between; gap: 12px; }
+.check-badge { color: var(--mark); font-size: 13px; font-weight: 600; }
+.check-question { margin: 8px 0; line-height: 1.6; }
+.check-answers { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; font-size: 14px; }
+.check-answers dt { color: var(--text-muted); }
+.check-answers dd { margin: 0; font-weight: 600; }
+.check-explanation,
+.check-advice { color: var(--text-muted); font-size: 14px; line-height: 1.65; }
+.check-explanation { margin: 8px 0 0; }
+.check-warning { margin: 0; color: var(--text-muted); font-size: 12.5px; }
+
+/* kabinet pəncərəsindəki keçid */
+.cabinet-check {
+  display: block;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(212, 168, 83, 0.55);
+  border-radius: 8px;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.cabinet-check[hidden] { display: none; }
+
+@media (max-width: 600px) {
+  .check-uploads { grid-template-columns: 1fr; }
+  .check-form,
+  .check-result { padding: 16px; }
+  .check-submit { width: 100%; }
+}
+
+.check-form[hidden],
+.check-locked[hidden],
+.check-locked a[hidden] {
+  display: none;
+}
+
+.check-locked {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  padding: 24px 0;
+}

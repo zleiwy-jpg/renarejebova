@@ -1,3 +1,2 @@
-Tədris materiallarının PDF fayllarını bu qovluğa qoy.
-Sonra hər faylı assets/js/materials-list.js faylındakı siyahıya əlavə et.
-Fayl adlarında sadə hərflər və tire işlətmək məsləhətdir: kesrler-5-sinif.pdf
+Burada yalnız poster şəkilləri (posters qovluğu) saxlanılır.
+Ödənişli PDF faylları bu qovluğa QOYMA: repo hamıya açıqdır.

@@ -1,0 +1,18 @@
+name = "rena-yoxlama"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ALLOWED_ORIGINS = "https://zleiwy-jpg.github.io"
+MODEL = "claude-opus-5-5"
+
+# Bir cihazdan dəqiqədə ən çox 5 yoxlama
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
+
+# Gizli açarlar bura yazılmır. Onları belə əlavə et:
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put CLASS_CODE

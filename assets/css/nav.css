@@ -48,3 +48,44 @@
     height: 19px;
   }
 }
+
+/* kompüter: loqo solda (böyük), menyu tam mərkəzdə, Şəxsi Kabinet sağda */
+@media (min-width: 761px) {
+  header.topbar,
+  .has-scroll-header header.topbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    column-gap: 12px;
+    width: 100%;
+    max-width: none;
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  header.topbar .brand {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  header.topbar .brand-logo {
+    width: 230px;
+    max-height: 60px;
+  }
+
+  header.topbar .main-nav {
+    grid-column: 2;
+    justify-self: center;
+    margin: 0;
+  }
+
+  header.topbar .dashboard-open {
+    grid-column: 3;
+    justify-self: end;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  header.topbar .brand-logo {
+    width: 160px;
+  }
+}

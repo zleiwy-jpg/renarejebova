@@ -4,7 +4,7 @@
 
 Naviqasiyadakı **Online sınaq** bölməsində şagird adını, Azərbaycan mobil nömrəsini və səviyyəsini daxil edib 20 suallıq riyaziyyat sınağı verə bilər. Hər dəfə seçilmiş səviyyənin proqram mövzuları üzrə sual bankından təsadüfi suallar təqdim olunur; cavabı boş saxlamaq, geri qayıtmaq və nəticədə düzgün, səhv və boş cavabları nəzərdən keçirmək mümkündür.
 
-Sınaq və nəticənin hesablanması brauzerdə işləyir. Daxil edilmiş ad və nömrə serverə göndərilmir və brauzerdə saxlanılmır. Sual bankı saytla birlikdə gəlir; suallar canlı olaraq internetdən endirilmir və süni intellekt istifadə edilmir.
+Sınaq və nəticənin hesablanması brauzerdə işləyir. PHP serveri işləyəndə ad, nömrə və nəticə bazaya yazılır və idarəetmə panelində görünür. Sual bankı saytla birlikdə gəlir; suallar canlı olaraq internetdən endirilmir və süni intellekt istifadə edilmir.
 
 ## Local işə salma və AI qurulumu
 
@@ -34,3 +34,9 @@ Tənliklər brauzerdə həll olunur. Söz məsələsinin mətni isə serverdən 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
 ```
+
+## İdarəetmə paneli
+
+XAMPP-da Apache-ni işə salın və `http://localhost/renarejebova/admin/` ünvanını açın. İlk açılışda admin adı və şifrəsi yaradılır. Panel yalnız serverin işlədiyi kompüterdən açılır.
+
+Baza və yüklənən PDF-lər `C:\xampp\renarejebova-data` qovluğundadır (veb qovluğundan və repodan kənarda). Ehtiyat nüsxə üçün bu qovluğu bütöv köçürün.

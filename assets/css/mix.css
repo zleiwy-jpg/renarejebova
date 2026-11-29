@@ -639,3 +639,40 @@
 .topic--algebra .topic-figure { background-color: rgba(111, 177, 255, 0.09); }
 .topic--geometry .topic-figure { background-color: rgba(69, 214, 196, 0.09); }
 .topic--functions .topic-figure { background-color: rgba(169, 150, 255, 0.11); }
+.topic--mentiq .topic-figure { background-color: rgba(255, 138, 117, 0.09); }
+.topic--trigonometry .topic-figure { background-color: rgba(69, 214, 196, 0.09); }
+.topic--probability .topic-figure { background-color: rgba(111, 177, 255, 0.09); }
+.topic--sequences .topic-figure { background-color: rgba(169, 150, 255, 0.09); }
+.topic--sets .topic-figure { background-color: rgba(139, 219, 129, 0.09); }
+.topic--calculus .topic-figure { background-color: rgba(255, 143, 199, 0.09); }
+.topic--coordinates .topic-figure { background-color: rgba(255, 200, 87, 0.09); }
+.topic--stereometry .topic-figure { background-color: rgba(111, 177, 255, 0.09); }
+
+/* ---------- Ana səhifə: 5 bölmə və "Hamısı" kartı ---------- */
+.topic-all {
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 160px;
+  padding: 24px 16px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.topic-all strong {
+  color: var(--gold-bright);
+  font: 700 28px / 1.2 var(--display);
+}
+
+.topic-all b {
+  color: var(--gold-bright);
+  font-size: 24px;
+}
+
+@media (min-width: 1081px) {
+  .topics-grid--home {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

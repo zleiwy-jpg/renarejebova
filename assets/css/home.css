@@ -1,4 +1,4 @@
-/* ---------- Ana səhifə: Günün məsələsi və Düstur lövhəsi ---------- */
+/* ---------- Ana səhifə: Günün məsələsi və Düsturlar səhifəsi ---------- */
 .daily,
 .formulas {
   --rule: rgba(232, 230, 225, 0.13);
@@ -148,39 +148,8 @@
   padding-bottom: 48px;
 }
 
-.formulas-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 8px 32px;
-  border-bottom: 1px solid rgba(232, 230, 225, 0.22);
-}
-
 .formulas h2 {
   padding-bottom: 10px;
-}
-
-.formulas-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 24px;
-}
-
-.formulas-tabs button {
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  color: var(--text-muted);
-  background: transparent;
-  font-size: 13.5px;
-  cursor: pointer;
-}
-
-.formulas-tabs button[aria-pressed="true"] {
-  border-bottom-color: var(--gold);
-  color: var(--gold-bright);
 }
 
 .formulas-list {
@@ -273,12 +242,6 @@
     width: 0;
   }
 
-  .formulas-tabs {
-    width: 100%;
-    justify-content: space-between;
-    gap: 0 12px;
-  }
-
   .formulas-list {
     grid-template-columns: 1fr;
   }
@@ -293,4 +256,38 @@
     font-size: 17px;
     overflow-wrap: anywhere;
   }
+}
+
+/* ---------- Bütün düsturlar səhifəsi ---------- */
+.formulas-page {
+  padding-top: 32px;
+  padding-bottom: 72px;
+}
+
+.formulas-page .section-back {
+  display: inline-block;
+  padding: 10px 0;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  text-decoration: none;
+}
+
+.formulas-page h1 {
+  margin: 8px 0 0;
+  color: var(--text);
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.15;
+}
+
+.formulas-group {
+  margin-top: 40px;
+}
+
+.formulas-group h2 {
+  border-bottom: 1px solid rgba(232, 230, 225, 0.22);
+}
+
+/* typography.css "formula" sinfinə riyazi şrift verir: adi yazılar üçün geri qaytarılır */
+.formulas.formulas-page {
+  font-family: var(--font);
 }

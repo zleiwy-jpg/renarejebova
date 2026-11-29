@@ -151,31 +151,75 @@ if (loginDialog && dashboardOpen && loginDialogClose && headerLoginForm && login
   loginDialog.addEventListener("click", event => {
     if (event.target === loginDialog) closeLoginDialog();
   });
-  headerLoginForm.addEventListener("submit", event => {
+  const authTabs = loginDialog.querySelector(".login-dialog-tabs");
+  const account = document.createElement("div");
+  account.className = "login-account";
+  account.hidden = true;
+  const logoutButton = document.createElement("button");
+  logoutButton.type = "button";
+  logoutButton.className = "login-dialog-submit";
+  logoutButton.textContent = "Hesabdan çıx";
+  const accountCheck = document.createElement("a");
+  accountCheck.className = "cabinet-check";
+  accountCheck.href = "pages/yoxlama.html";
+  accountCheck.textContent = "Tapşırığımı yoxlat";
+  account.append(logoutButton, accountCheck);
+  headerLoginForm.after(account);
+  let currentUser = null;
+
+  function showMessage(text) {
+    loginDialogMessage.textContent = text;
+    loginDialogMessage.hidden = false;
+  }
+
+  function showAccount(user) {
+    currentUser = user;
+    authTabs.hidden = Boolean(user);
+    headerLoginForm.hidden = Boolean(user);
+    account.hidden = !user;
+    const label = dashboardOpen.querySelector(".cabinet-label");
+    if (label) label.textContent = user ? user.name.split(" ")[0] : "Şəxsi Kabinet";
+    if (!user) return;
+    loginDialogTitle.textContent = `Salam, ${user.name}`;
+    loginDialogCopy.textContent = `${user.email} · ${user.username}`;
+  }
+
+  // data-store.js bu skriptdən əvvəl yüklənir
+  window.RenaData?.request("me").then(result => { if (result.user) showAccount(result.user); }).catch(() => {});
+  dashboardOpen.addEventListener("click", () => { if (currentUser) showAccount(currentUser); });
+
+  logoutButton.addEventListener("click", async () => {
+    try {
+      await window.RenaData.request("logout", {});
+    } catch (error) {}
+    showAccount(null);
+    setAuthMode("login");
+  });
+
+  headerLoginForm.addEventListener("submit", async event => {
     event.preventDefault();
-    if (headerLoginForm.elements.password.value !==
-        headerLoginForm.elements.passwordConfirm.value &&
-        headerLoginForm.elements.passwordConfirm.value) {
-      loginDialogMessage.textContent = "Şifrələr uyğun gəlmir.";
-      loginDialogMessage.hidden = false;
+    const fields = headerLoginForm.elements;
+    const isRegister = !fields.passwordConfirm.disabled;
+    if (isRegister && fields.password.value !== fields.passwordConfirm.value) {
+      showMessage("Şifrələr uyğun gəlmir.");
       return;
     }
-    const isRegister = !headerLoginForm.elements.passwordConfirm.disabled;
-    const username = headerLoginForm.elements.username.value.trim();
-    const fullName = isRegister ? headerLoginForm.elements.fullName.value.trim() : username;
-
-    if (window.RenaData && typeof window.RenaData.addEntry === "function") {
-      window.RenaData.addEntry({
-        name: fullName || username,
-        username,
-        mode: isRegister ? "register" : "login"
-      });
+    const submit = headerLoginForm.querySelector("[type=submit]");
+    submit.disabled = true;
+    loginDialogMessage.hidden = true;
+    try {
+      const data = { username: fields.username.value.trim(), password: fields.password.value };
+      if (isRegister) {
+        Object.assign(data, { name: fields.fullName.value.trim(), email: fields.email.value.trim(), consent: fields.privacyConsent.checked });
+      }
+      const result = await window.RenaData.request(isRegister ? "register" : "login", data);
+      headerLoginForm.reset();
+      showAccount(result.user);
+    } catch (error) {
+      showMessage(error.fromServer ? error.message : "Qeydiyyat və giriş hazırda əlçatan deyil.");
+    } finally {
+      submit.disabled = false;
     }
-
-    loginDialogMessage.textContent = isRegister
-      ? "Qeydiyyat müraciətiniz qeydə alındı. Təsdiq üçün sizinlə əlaqə saxlanılacaq."
-      : "Giriş müraciətiniz qeydə alındı.";
-    loginDialogMessage.hidden = false;
   });
 
   // Maskotun göz bəbəkləri siçanın (və ya barmağın) istiqamətinə baxır
@@ -183,29 +227,54 @@ if (loginDialog && dashboardOpen && loginDialogClose && headerLoginForm && login
   const pupils = [...loginDialog.querySelectorAll(".login-mascot-pupil")];
   const head = loginDialog.querySelector(".login-mascot-head");
 
-  function lookAt(event) {
-    if (!loginDialog.open || !mascot) return;
-    const matrix = mascot.getScreenCTM();
-    if (!matrix) return;
+  // Gözlər hədəfə hər kadrda bir az yaxınlaşır: hərəkət axıcı olur və kadrda yalnız bir dəfə hesablanır
+  let pointer = null;
+  let frame = 0;
+  let previous = 0;
+  const eased = pupils.map(() => ({ x: 0, y: 0 }));
+  const turn = { x: 0, y: 0 };
+
+  function moveEyes(now) {
+    frame = 0;
+    const matrix = loginDialog.open && mascot ? mascot.getScreenCTM() : null;
+    if (!matrix || !pointer) return;
     // Kursorun yerini SVG koordinatlarına çeviririk
-    const target = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+    const target = new DOMPoint(pointer.x, pointer.y).matrixTransform(matrix.inverse());
+    const step = 1 - Math.exp(-Math.min(now - previous, 50) / 60);
+    previous = now;
+    let remaining = 0;
+    const ease = (state, key, goal) => {
+      state[key] += (goal - state[key]) * step;
+      remaining = Math.max(remaining, Math.abs(goal - state[key]));
+    };
 
     // Üz də həmin tərəfə bir az dönür (90, 60 üzün mərkəzidir)
-    const turnX = Math.max(-1, Math.min(1, (target.x - 90) / 250));
-    const turnY = Math.max(-1, Math.min(1, (target.y - 60) / 250));
-    head?.setAttribute("transform", `translate(${(turnX * 10).toFixed(2)} ${(turnY * 6).toFixed(2)}) rotate(${(turnX * 8).toFixed(2)} 90 60)`);
+    ease(turn, "x", Math.max(-1, Math.min(1, (target.x - 90) / 250)));
+    ease(turn, "y", Math.max(-1, Math.min(1, (target.y - 60) / 250)));
+    head?.setAttribute("transform", `translate(${(turn.x * 10).toFixed(2)} ${(turn.y * 6).toFixed(2)}) rotate(${(turn.x * 8).toFixed(2)} 90 60)`);
 
-    pupils.forEach(pupil => {
+    pupils.forEach((pupil, index) => {
       const eye = pupil.querySelector("circle");
       const dx = target.x - eye.cx.baseVal.value;
       const dy = target.y - eye.cy.baseVal.value;
       const distance = Math.hypot(dx, dy);
       // Kursor gözə yaxınlaşdıqca bəbək mərkəzə qayıdır, uzaqda isə gözün kənarında qalır
       const reach = Math.min(distance / 40, 1);
-      const x = distance ? (dx / distance) * 4.5 * reach : 0;
-      const y = distance ? (dy / distance) * 6 * reach : 0;
-      pupil.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+      ease(eased[index], "x", distance ? (dx / distance) * 4.5 * reach : 0);
+      ease(eased[index], "y", distance ? (dy / distance) * 6 * reach : 0);
+      pupil.setAttribute("transform", `translate(${eased[index].x.toFixed(2)} ${eased[index].y.toFixed(2)})`);
     });
+
+    if (remaining > 0.01) frame = requestAnimationFrame(moveEyes);
+  }
+
+  function lookAt(event) {
+    if (!loginDialog.open) return;
+    pointer = { x: event.clientX, y: event.clientY };
+    if (!frame) {
+      previous = performance.now() - 16;
+      frame = requestAnimationFrame(moveEyes);
+    }
   }
 
   document.addEventListener("pointermove", lookAt, { passive: true });

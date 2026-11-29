@@ -159,10 +159,6 @@
   fill: #14191D;
 }
 
-.login-mascot-head,
-.login-mascot-pupil {
-  transition: transform 90ms linear;
-}
 
 /* ---------- Giriş pəncərəsi ekrana scroll olmadan yerləşir ---------- */
 .login-dialog .login-mascot {
@@ -353,4 +349,16 @@
 .policy a {
   color: var(--gold-bright);
   text-decoration: underline;
+}
+
+.login-dialog-tabs[hidden],
+.header-login-form[hidden],
+.login-account[hidden] {
+  display: none;
+}
+
+.login-account {
+  display: grid;
+  gap: 12px;
+  text-align: center;
 }

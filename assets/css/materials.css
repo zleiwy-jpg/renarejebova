@@ -56,7 +56,23 @@
   color: var(--gold-bright);
 }
 
-.materials-list {
+.material-group {
+  margin-top: 36px;
+}
+
+.material-group-title {
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 3px solid var(--gold);
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.material-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -64,81 +80,106 @@
 
 .material {
   display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 18px 4px;
-  border-bottom: 1px solid rgba(232, 230, 225, 0.11);
+  flex-direction: column;
+  padding: 10px;
+  border: 1px solid rgba(232, 230, 225, 0.14);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  transition: border-color 0.2s, transform 0.2s;
 }
 
-.material-badge {
-  flex: 0 0 auto;
-  display: grid;
-  place-items: end center;
-  width: 44px;
-  height: 54px;
-  padding-bottom: 8px;
-  border: 1px solid rgba(232, 230, 225, 0.22);
-  border-radius: 4px 14px 4px 4px;
-  color: var(--gold-bright);
-  background: var(--bg-elevated);
+.material:hover {
+  border-color: rgba(212, 168, 83, 0.6);
+  transform: translateY(-3px);
+}
+
+.material-poster {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.material-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.material-paid {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 9px;
+  border-radius: 4px;
+  color: var(--btn-primary-text);
+  background: var(--gold);
   font-size: 11px;
   font-weight: 700;
 }
 
-.material-info {
-  flex: 1;
-  min-width: 0;
+.material .material-price {
+  margin: 0 2px 12px;
+  color: var(--gold-bright);
+  font-size: 18px;
+  font-weight: 700;
 }
 
-.material-title {
-  margin: 0 0 4px;
+.material .material-title {
+  margin: 12px 2px 4px;
   color: var(--text);
-  font-size: 16px;
+  font-size: 15px;
+  font-weight: 600;
   line-height: 1.4;
-  overflow-wrap: anywhere;
 }
 
 .material-meta {
-  margin: 0;
+  margin: 0 2px 12px;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 .material-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
+  margin-top: auto;
 }
 
 .material-actions a {
   display: inline-flex;
+  flex: 1 1 84px;
   align-items: center;
   justify-content: center;
-  min-width: 84px;
   min-height: 40px;
-  padding: 0 16px;
+  padding: 0 12px;
   border-radius: 8px;
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
 }
 
-.material-actions .material-open {
+.material-actions .material-buy {
   color: var(--btn-primary-text);
   background: var(--gold);
+  text-align: center;
 }
 
-.material-actions .material-open:hover {
+.material-actions .material-buy:hover {
   background: var(--gold-bright);
 }
 
-.material-actions .material-download {
-  border: 1px solid rgba(232, 230, 225, 0.22);
-  color: var(--text);
+.materials-how {
+  margin: 28px 0 0;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  line-height: 1.65;
 }
 
-.material-actions .material-download:hover {
-  border-color: var(--gold);
-  color: var(--gold-bright);
+@media (prefers-reduced-motion: reduce) {
+  .material {
+    transition: none;
+  }
 }
 
 .materials-empty {
@@ -161,16 +202,17 @@
     padding: 40px 16px 64px;
   }
 
+  .material-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
   .material {
-    flex-wrap: wrap;
+    padding: 7px;
   }
 
-  .material-actions {
-    width: 100%;
-  }
-
-  .material-actions a {
-    flex: 1;
+  .material .material-title {
+    font-size: 13.5px;
   }
 }
 
@@ -226,4 +268,18 @@
   .topbar .main-nav .nav-button-about {
     padding: 8px 10px !important;
   }
+}
+
+.material-free {
+  background: #2f7d4f;
+  color: #fff;
+}
+
+.material-noposter {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 640 / 905;
+  color: var(--text-muted);
+  font-size: 22px;
+  font-weight: 600;
 }

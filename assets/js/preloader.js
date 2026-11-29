@@ -1,6 +1,8 @@
 (function () {
   "use strict";
   if (document.getElementById("pageLoader")) return;
+  // Şəxsi Kabinet başqa səhifədən açılanda yüklənmə ekranı göstərilmir
+  if (new URLSearchParams(window.location.search).get("login") === "1") return;
   var formulas = ["π × r² = S", "a² + b² = c²", "√(x²) = |x|", "∑ 1/n² = π²/6", "f(x) = x² + 1", "sin²θ + cos²θ = 1", "2ⁿ > n²", "eⁱπ + 1 = 0"];
   var mathMarks = ["π", "∑", "√", "∞", "∫", "x²", "△", "θ", "÷", "≠", "f(x)"];
   var currentScript = document.currentScript || document.querySelector('script[src*="preloader.js"]');

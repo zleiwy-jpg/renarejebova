@@ -1,4 +1,4 @@
-/* Ana səhifə: "Günün məsələsi" və "Düstur lövhəsi" */
+/* Ana səhifə: "Günün məsələsi" */
 (() => {
   "use strict";
 
@@ -85,11 +85,4 @@
     show();
   }
 
-  const formulas = document.querySelector(".formulas");
-  formulas?.querySelector(".formulas-tabs").addEventListener("click", event => {
-    const button = event.target.closest("button[data-sheet]");
-    if (!button) return;
-    formulas.querySelectorAll(".formulas-tabs button").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
-    formulas.querySelectorAll(".formulas-list").forEach(list => { list.hidden = list.dataset.sheet !== button.dataset.sheet; });
-  });
 })();
