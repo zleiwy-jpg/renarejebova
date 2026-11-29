@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="../assets/css/mix.css">
   <link rel="stylesheet" href="../assets/css/typography.css">
   <link rel="stylesheet" href="../assets/css/visual.css">
-  <link rel="stylesheet" href="../assets/css/cabinet.css?v=5">
+  <link rel="stylesheet" href="../assets/css/cabinet.css?v=9">
   <link rel="stylesheet" href="../assets/css/background.css">
   <link rel="stylesheet" href="../assets/css/materials.css">
   <link rel="stylesheet" href="../assets/css/mobile.css">
@@ -48,19 +48,32 @@
       <h1>Məxfilik siyasəti</h1>
       <p class="policy-date">Son yenilənmə: 29 noyabr 2026</p>
       <h2>1. Hansı məlumatlar alınır</h2>
-      <ul>
+      <ul class="only-static">
+        <li>Hazırda saytda qeydiyyat və giriş yoxdur.</li>
+        <li>Onlayn sınaqda yazdığınız ad və telefon nömrəsi yalnız sınaq zamanı brauzerinizdə istifadə olunur və heç yerə göndərilmir.</li>
+      </ul>
+      <ul class="only-server">
         <li>Qeydiyyat zamanı: ad və soyad, e-poçt, istifadəçi adı və şifrə. Şifrə açıq şəkildə deyil, hash formasında saxlanılır.</li>
         <li>Giriş zamanı: son girişin tarixi və girişlərin sayı.</li>
         <li>Onlayn sınaq zamanı: ad, telefon nömrəsi, sinif səviyyəsi, mövzu, nəticə və sərf olunan vaxt.</li>
         <li>Ziyarət zamanı: açılan səhifə, tarix və brauzerə verilən təsadüfi nömrə.</li>
       </ul>
       <h2>2. Məlumatlar harada saxlanılır</h2>
-      <ul>
+      <ul class="only-static">
+        <li>Saytın öz verilənlər bazası yoxdur: ad, nömrə və sınaq nəticəsi saxlanılmır.</li>
+        <li>Oyun nəticələri və günün məsələsinin növbəsi kimi ayarlar cihazınızın brauzer yaddaşında qala bilər. Brauzerin sayt məlumatlarını təmizləməklə onları silə bilərsiniz.</li>
+        <li>Saytın yerləşdiyi GitHub Pages xidməti öz qaydalarına uyğun texniki jurnal (məsələn, IP ünvanı) apara bilər.</li>
+      </ul>
+      <ul class="only-server">
         <li>Yuxarıdakı məlumatlar saytın serverindəki bazada saxlanılır və saytın idarəçisi tərəfindən görülür.</li>
         <li>Girişi yadda saxlamaq üçün kuki, ziyarətçi nömrəsi üçün brauzer yaddaşı istifadə olunur.</li>
       </ul>
       <h2>3. Nə üçün istifadə olunur</h2>
-      <ul>
+      <ul class="only-static">
+        <li>Ad sınaq nəticəsini və sertifikatı göstərmək üçün istifadə olunur.</li>
+        <li>Məlumatlar reklam məqsədilə istifadə edilmir və satılmır.</li>
+      </ul>
+      <ul class="only-server">
         <li>Hesabınızı işlətmək, sınaq nəticələrini qeyd etmək və saytdan istifadəni saymaq.</li>
         <li>Məlumatlar reklam məqsədilə istifadə edilmir və satılmır.</li>
       </ul>
@@ -68,13 +81,13 @@
       <ul>
         <li>Sayt şriftləri Google Fonts-dan yükləyir.</li>
         <li>“Həll et” bölməsində süni intellekt təhlili işlədikdə yazdığınız məsələ mətni Google Gemini xidmətinə göndərilir. Mətndə şəxsi məlumat yazmayın.</li>
-        <li>“Tapşırıq yoxlanışı” bölməsində yüklədiyiniz şəkillər yoxlanılmaq üçün Anthropic şirkətinin Claude süni intellektinə göndərilir. Saytın serveri onları saxlamır; Anthropic onları öz qaydalarına uyğun müəyyən müddət saxlaya bilər, lakin kommersiya şərtlərinə görə modellərini bu məlumatlarla öyrətmir. Server Cloudflare üzərində işləyir.</li>
+        <li class="only-server">“Tapşırıq yoxlanışı” bölməsində yüklədiyiniz şəkillər yoxlanılmaq üçün Anthropic şirkətinin Claude süni intellektinə göndərilir. Saytın serveri onları saxlamır; Anthropic onları öz qaydalarına uyğun müəyyən müddət saxlaya bilər, lakin kommersiya şərtlərinə görə modellərini bu məlumatlarla öyrətmir. Server Cloudflare üzərində işləyir.</li>
         <li>Şəkildəki yazını tanımaq üçün kitabxana jsDelivr şəbəkəsindən yüklənir.</li>
         <li>WhatsApp keçidinə kliklədikdə WhatsApp-ın öz qaydaları tətbiq olunur.</li>
       </ul>
       <h2>5. Uşaqların məlumatları</h2>
       <ul>
-        <li>Sayt şagirdlər üçündür. Yetkinlik yaşına çatmayan istifadəçilər qeydiyyatdan valideyn və ya qanuni nümayəndənin razılığı ilə keçməlidir.</li>
+        <li>Sayt şagirdlər üçündür. Yetkinlik yaşına çatmayan istifadəçilər saytdan və qeydiyyatdan valideyn və ya qanuni nümayəndənin razılığı ilə keçməlidir.</li>
       </ul>
       <h2>6. Sizin hüquqlarınız və əlaqə</h2>
       <ul>
@@ -123,7 +136,7 @@
       </div>
     </div>
   </footer>
-  <script src="../assets/js/data-store.js?v=2"></script>
+  <script src="../assets/js/data-store.js?v=3"></script>
   <script src="../assets/js/site-nav.js"></script>
   <script src="../assets/js/chat.js"></script>
   <script src="../assets/js/background.js"></script>

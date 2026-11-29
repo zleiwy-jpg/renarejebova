@@ -33,11 +33,12 @@
     lockedText.textContent = "Tapşırıq yoxlanışı yalnız qeydiyyatdan keçən şagirdlər üçündür.";
     locked.querySelector("a").hidden = false;
   };
+  const unavailable = () => { lockedText.textContent = "Tapşırıq yoxlanışı hazırda onlayn istifadəyə verilməyib."; };
   Promise.resolve(window.RenaData?.request("me")).then(result => {
     if (!result?.user) return lock();
     locked.hidden = true;
     form.hidden = false;
-  }).catch(lock);
+  }).catch(error => (error.fromServer ? lock() : unavailable()));
 
   if (!server) {
     say("Yoxlama xidməti hazırlanır. Tezliklə istifadəyə veriləcək.");

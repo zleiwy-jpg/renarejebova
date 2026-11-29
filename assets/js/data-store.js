@@ -42,15 +42,22 @@
     ["rena.admin.db.v1", "rena.github.token", "rena.github.autoSync"].forEach(key => localStorage.removeItem(key));
   } catch (error) {}
 
-  if (location.protocol.startsWith("http")) {
+  // Server varsa <html> elementinə "has-server" sinfi əlavə olunur (qeydiyyat düyməsi onunla görünür).
+  const available = location.protocol.startsWith("http")
+    ? request("me").then(() => true, () => false)
+    : Promise.resolve(false);
+
+  available.then(found => {
+    if (!found) return;
+    document.documentElement.classList.add("has-server");
     request("visit", { visitor: visitorId(), page: location.pathname.split("/").pop() || "index.html" }).catch(() => {});
-  }
+  });
 
   global.RenaData = {
     root,
     request,
     addExam(exam) {
-      request("exam", exam).catch(() => {});
+      available.then(found => found && request("exam", exam)).catch(() => {});
     }
   };
 })(window);

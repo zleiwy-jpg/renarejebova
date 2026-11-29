@@ -362,3 +362,13 @@
   gap: 12px;
   text-align: center;
 }
+
+/* PHP serveri olmayan yerdə (onlayn statik sayt) qeydiyyat düyməsi gizlədilir */
+html:not(.has-server) .dashboard-open {
+  visibility: hidden;
+}
+
+html:not(.has-server) .only-server,
+html.has-server .only-static {
+  display: none;
+}
