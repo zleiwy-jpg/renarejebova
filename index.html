@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="assets/css/palette.css">
   <link rel="stylesheet" href="assets/css/mix.css?v=4">
   <link rel="stylesheet" href="assets/css/typography.css">
-  <link rel="stylesheet" href="assets/css/visual.css">
+  <link rel="stylesheet" href="assets/css/visual.css?v=2">
   <link rel="stylesheet" href="assets/css/cabinet.css?v=6">
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/games.css?v=3">
@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="assets/css/mobile.css">
   <link rel="stylesheet" href="assets/css/footer.css">
   <link rel="stylesheet" href="assets/css/nav.css">
+  <link rel="stylesheet" href="assets/css/home.css">
 </head>
 <body>
   <script src="assets/js/preloader.js?v=8"></script>
@@ -89,13 +90,28 @@
       </div>
     </section>
 
-    <section class="mix-sec" id="movzular" aria-labelledby="movzular-title">
-      <header class="topics-head">
-        <div>
-          <p class="topics-kicker">Tədris proqramı · 5–11-ci siniflər</p>
-          <h2 class="topics-title" id="movzular-title">Riyaziyyat mövzuları</h2>
-        </div>      </header>
+    <section class="daily" aria-labelledby="daily-title">
+      <div class="daily-sheet">
+        <div class="daily-task">
+          <p class="daily-meta"><span class="daily-date"></span><span class="daily-grade"></span></p>
+          <h2 id="daily-title">Günün məsələsi</h2>
+          <p class="daily-question" aria-live="polite">Məsələ yüklənir…</p>
+          <form class="daily-form" novalidate>
+            <label for="daily-answer">Cavabın</label>
+            <input id="daily-answer" type="text" inputmode="decimal" autocomplete="off">
+            <button type="submit" class="mix-btn pri">Yoxla</button>
+          </form>
+          <p class="daily-result" role="status"></p>
+        </div>
+        <div class="daily-help">
+          <details class="daily-hint"><summary>İpucu</summary><p></p></details>
+          <details class="daily-solution"><summary>Həllini göstər</summary><p></p></details>
+          <button type="button" class="daily-next">Başqa məsələ <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
 
+    <section class="mix-sec" id="movzular" aria-label="Riyaziyyat mövzuları">
       <ol class="topics-grid">
         <li class="topic topic--numbers">
           <article class="topic-card">
@@ -212,6 +228,50 @@
           <a class="mix-btn out" href="pages/hell-et.html">Həll et</a>
         </div>
       </div>
+    </section>
+
+    <section class="formulas" aria-labelledby="formulas-title">
+      <div class="formulas-head">
+        <h2 id="formulas-title">Düstur lövhəsi</h2>
+        <div class="formulas-tabs" role="group" aria-label="Bölmə seç">
+          <button type="button" data-sheet="numbers" aria-pressed="true">Ədədlər</button>
+          <button type="button" data-sheet="algebra" aria-pressed="false">Cəbr</button>
+          <button type="button" data-sheet="geometry" aria-pressed="false">Həndəsə</button>
+          <button type="button" data-sheet="functions" aria-pressed="false">Funksiyalar</button>
+        </div>
+      </div>
+      <dl class="formulas-list" data-sheet="numbers">
+        <div><dt>Ədədin faizi</dt><dd>a · p / 100</dd></div>
+        <div><dt>Tənasübün əsas xassəsi</dt><dd>a : b = c : d  ⇒  a·d = b·c</dd></div>
+        <div><dt>Ədədi orta</dt><dd>(a₁ + a₂ + … + aₙ) / n</dd></div>
+        <div><dt>1-dən n-ə qədər cəm</dt><dd>n(n + 1) / 2</dd></div>
+        <div><dt>ƏBOB və ƏKOB</dt><dd>ƏBOB(a,b) · ƏKOB(a,b) = a·b</dd></div>
+        <div><dt>Eyni əsaslı qüvvətlər</dt><dd>aᵐ · aⁿ = aᵐ⁺ⁿ</dd></div>
+      </dl>
+      <dl class="formulas-list" data-sheet="algebra" hidden>
+        <div><dt>Cəmin və fərqin kvadratı</dt><dd>(a ± b)² = a² ± 2ab + b²</dd></div>
+        <div><dt>Kvadratlar fərqi</dt><dd>a² − b² = (a − b)(a + b)</dd></div>
+        <div><dt>Kublar cəmi</dt><dd>a³ + b³ = (a + b)(a² − ab + b²)</dd></div>
+        <div><dt>Diskriminant</dt><dd>D = b² − 4ac</dd></div>
+        <div><dt>Kvadrat tənliyin kökləri</dt><dd>x = (−b ± √D) / 2a</dd></div>
+        <div><dt>Viyet teoremi</dt><dd>x₁ + x₂ = −b/a,  x₁·x₂ = c/a</dd></div>
+      </dl>
+      <dl class="formulas-list" data-sheet="geometry" hidden>
+        <div><dt>Pifaqor teoremi</dt><dd>c² = a² + b²</dd></div>
+        <div><dt>Üçbucağın sahəsi</dt><dd>S = a·h / 2</dd></div>
+        <div><dt>Trapesiyanın sahəsi</dt><dd>S = (a + b)·h / 2</dd></div>
+        <div><dt>Çevrənin uzunluğu</dt><dd>C = 2πr</dd></div>
+        <div><dt>Dairənin sahəsi</dt><dd>S = πr²</dd></div>
+        <div><dt>Silindrin həcmi</dt><dd>V = πr²h</dd></div>
+      </dl>
+      <dl class="formulas-list" data-sheet="functions" hidden>
+        <div><dt>Xətti funksiya</dt><dd>y = kx + b</dd></div>
+        <div><dt>Parabolanın təpəsi</dt><dd>x₀ = −b / 2a</dd></div>
+        <div><dt>Arifmetik silsilə</dt><dd>aₙ = a₁ + (n − 1)d</dd></div>
+        <div><dt>Əsas triqonometrik eynilik</dt><dd>sin²α + cos²α = 1</dd></div>
+        <div><dt>Hasilin loqarifmi</dt><dd>logₐ(xy) = logₐx + logₐy</dd></div>
+        <div><dt>Qüvvətin törəməsi</dt><dd>(xⁿ)′ = n·xⁿ⁻¹</dd></div>
+      </dl>
     </section>
 
     <section class="games-section" id="oyunlar" aria-labelledby="games-title">
@@ -547,6 +607,7 @@
   <script src="assets/js/games.js"></script>
   <script src="assets/js/site-nav.js"></script>
   <script src="assets/js/chat.js"></script>
+  <script src="assets/js/home.js"></script>
   <script src="assets/js/background.js"></script>
 </body>
 </html>

@@ -1,0 +1,296 @@
+/* ---------- Ana səhifə: Günün məsələsi və Düstur lövhəsi ---------- */
+.daily,
+.formulas {
+  --rule: rgba(232, 230, 225, 0.13);
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 24px 8px;
+}
+
+/* dəftər vərəqi: solda qırmızı haşiyə xətti */
+.daily-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+}
+
+.daily-task {
+  position: relative;
+  padding: 28px 32px 26px 56px;
+}
+
+.daily-task::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 32px;
+  width: 1px;
+  background: rgba(255, 138, 117, 0.5);
+}
+
+.daily-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0 0 8px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.daily h2,
+.formulas h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.daily .daily-question {
+  min-height: 3.2em;
+  margin: 14px 0 18px;
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.daily-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.daily-form label {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.daily-form input {
+  width: 160px;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid rgba(232, 230, 225, 0.26);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--bg);
+  font-size: 16px;
+}
+
+.daily-form input:focus {
+  border-color: var(--gold);
+  outline: 2px solid rgba(212, 168, 83, 0.3);
+}
+
+.daily-result {
+  min-height: 1.5em;
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+
+.daily-result.is-correct {
+  color: #8BDB81;
+}
+
+.daily-result.is-wrong {
+  color: #FF9B89;
+}
+
+.daily-help {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 28px;
+  border-left: 1px solid var(--rule);
+}
+
+.daily-help details {
+  border-bottom: 1px solid var(--rule);
+}
+
+.daily-help summary {
+  padding: 14px 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.daily-help summary::marker {
+  color: var(--gold);
+}
+
+.daily-help details p {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.daily-next {
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 0;
+  border: 0;
+  color: var(--gold-bright);
+  background: transparent;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.formulas {
+  padding-top: 8px;
+  padding-bottom: 48px;
+}
+
+.formulas-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 32px;
+  border-bottom: 1px solid rgba(232, 230, 225, 0.22);
+}
+
+.formulas h2 {
+  padding-bottom: 10px;
+}
+
+.formulas-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.formulas-tabs button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  background: transparent;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.formulas-tabs button[aria-pressed="true"] {
+  border-bottom-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+.formulas-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  background: var(--bg-elevated);
+}
+
+.formulas-list[hidden] {
+  display: none;
+}
+
+.formulas-list > div {
+  padding: 18px 20px 20px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.formulas-list > div:not(:nth-child(3n + 1)) {
+  border-left: 1px solid var(--rule);
+}
+
+.formulas-list dt {
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.formulas-list dd {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--math);
+  font-size: 19px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 860px) {
+  .daily-sheet {
+    grid-template-columns: 1fr;
+  }
+
+  .daily-help {
+    border-top: 1px solid var(--rule);
+    border-left: 0;
+  }
+
+  .formulas-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .formulas-list > div:not(:nth-child(3n + 1)) {
+    border-left: 0;
+  }
+
+  .formulas-list > div:nth-child(even) {
+    border-left: 1px solid var(--rule);
+  }
+}
+
+@media (max-width: 560px) {
+  .daily,
+  .formulas {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .daily-task {
+    padding: 20px 16px 20px 32px;
+  }
+
+  .daily-task::before {
+    left: 16px;
+  }
+
+  .daily-help {
+    padding: 8px 20px 12px;
+  }
+
+  .daily .daily-question {
+    font-size: 16px;
+  }
+
+  .daily-form label {
+    width: 100%;
+  }
+
+  .daily-form input {
+    flex: 1;
+    width: 0;
+  }
+
+  .formulas-tabs {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0 12px;
+  }
+
+  .formulas-list {
+    grid-template-columns: 1fr;
+  }
+
+  .formulas-list > div,
+  .formulas-list > div:nth-child(even) {
+    padding: 14px;
+    border-left: 0;
+  }
+
+  .formulas-list dd {
+    font-size: 17px;
+    overflow-wrap: anywhere;
+  }
+}
