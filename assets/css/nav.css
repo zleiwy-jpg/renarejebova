@@ -1,0 +1,50 @@
+/* ---------- Menyu ikonları ---------- */
+.main-nav .nav-icon {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.75;
+}
+
+.main-nav .nav-link.active .nav-icon,
+.main-nav .nav-link:hover .nav-icon,
+.main-nav .nav-link:focus-visible .nav-icon {
+  opacity: 1;
+}
+
+.topbar .main-nav .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+/* kompüter: ikon yazının üstündə dayanır ki, menyu bir sətrə sığsın */
+@media (min-width: 761px) {
+  .topbar .main-nav .nav-link {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .main-nav .nav-icon {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar .main-nav .nav-link {
+    display: flex;
+    gap: 12px;
+  }
+
+  .main-nav .nav-icon {
+    width: 19px;
+    height: 19px;
+  }
+}
