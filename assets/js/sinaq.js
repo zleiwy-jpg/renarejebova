@@ -11,6 +11,12 @@ const errorMessage = document.querySelector(".exam-error");
 const nameInput = document.querySelector("#student-name");
 const phoneInput = document.querySelector("#student-phone");
 const levelInput = document.querySelector("#student-level");
+const topicInput = document.querySelector("#student-topic");
+// Mövzular bölməsindən gələn ?topic= seçimini formada qabaqcadan seç
+const requestedTopic = new URLSearchParams(window.location.search).get("topic");
+if (topicInput && [...topicInput.options].some(option => option.value === requestedTopic)) {
+  topicInput.value = requestedTopic;
+}
 const progressBar = document.querySelector(".quiz-progress");
 const finishButton = document.querySelector(".finish-exam");
 const previousButton = document.querySelector(".previous-question");
@@ -60,7 +66,7 @@ function numericQuestion(topic, prompt, answer, step = 1) {
   ]);
 }
 
-function createMiddleSchoolBank() {
+function createMiddleSchoolFactories() {
   const factories = [
     () => {
       const first = randomInteger(24, 178);
@@ -170,10 +176,14 @@ function createMiddleSchoolBank() {
     }
   ];
 
-  return shuffle([...factories, ...factories].map(factory => factory()));
+  return factories;
 }
 
-function createAbituriyentBank() {
+function createMiddleSchoolBank() {
+  return shuffle([...createMiddleSchoolFactories(), ...createMiddleSchoolFactories()].map(factory => factory()));
+}
+
+function createAbituriyentFactories() {
   const factories = [
     () => {
       const coefficient = randomInteger(2, 9);
@@ -299,7 +309,87 @@ function createAbituriyentBank() {
     }
   ];
 
-  return shuffle([...factories, ...factories].map(factory => factory()));
+  return factories;
+}
+
+function createAbituriyentBank() {
+  return shuffle([...createAbituriyentFactories(), ...createAbituriyentFactories()].map(factory => factory()));
+}
+
+const topicLabels = {
+  all: "Bütün mövzular",
+  numbers: "Ədədlər",
+  algebra: "Cəbr",
+  geometry: "Həndəsə",
+  functions: "Funksiyalar",
+  mentiq: "Məntiq"
+};
+
+const topicFactoryNames = {
+  numbers: ["Ədədlər", "Vurma", "Bölmə", "Bölünmə", "Faiz", "Kəsrlər", "Ədədi orta", "Orta qiymət", "Nisbət", "Ardıcıllıq", "Ədədi silsilə", "Məsafə", "Ölçü vahidləri", "Mətn məsələsi"],
+  algebra: ["Tənlik", "Xətti tənlik", "Kvadrat tənlik", "Tənliklər sistemi", "Bərabərsizlik", "Kombinatorika", "Ehtimal"],
+  geometry: ["Perimetr", "Sahə", "Kvadrat", "Həndəsə", "Məsafə"],
+  functions: ["Funksiya", "Qüvvət", "Qüvvətlər", "Loqarifm", "Logarifm", "Triqonometriya", "Törəmə"],
+  mentiq: ["Məntiq"]
+};
+
+function createMentiqFactories() {
+  return [
+    () => {
+      const first = randomInteger(3, 9);
+      const more = randomInteger(2, 5);
+      const less = randomInteger(1, 2);
+      return createQuestion("Məntiq", `Ayselin ${first} qələmi var. Muradın Ayseldən ${more} çox, Leylanın isə Muraddan ${less} az qələmi var. Leylanın neçə qələmi var?`, first + more - less, [first, first + more, first + less]);
+    },
+    () => {
+      const total = randomInteger(5, 9);
+      return createQuestion("Məntiq", `${total} uşaq sıraya düzülüb. Aysel ən sağda, Murad isə onun dərhal solundadır. Murad soldan neçənci yerdədir?`, total - 1, [total, total - 2, 1]);
+    },
+    () => {
+      const art = randomInteger(10, 16);
+      const music = randomInteger(8, 14);
+      const both = randomInteger(2, Math.min(art, music) - 1);
+      const neither = randomInteger(2, 6);
+      const total = art + music - both + neither;
+      return createQuestion("Məntiq", `Sinifdə ${total} şagird var. ${art}-ı rəsm, ${music}-i musiqi dərnəyinə gedir; ${both}-i isə hər ikisinə gedir. Heç bir dərnəyə getməyən neçə şagird var?`, neither, [neither + 1, neither + 2, Math.max(0, neither - 1)]);
+    },
+    () => {
+      const childAge = randomInteger(6, 14);
+      const multiplier = randomInteger(2, 4);
+      const sum = childAge * (multiplier + 1);
+      return createQuestion("Məntiq", `Ananın yaşı Ayselin yaşının ${multiplier} qatıdır. İkisinin yaşları cəmi ${sum} olduqda Aysel neçə yaşındadır?`, childAge, [childAge + 1, childAge * 2, sum - childAge]);
+    },
+    () => {
+      const total = randomInteger(6, 12);
+      const position = randomInteger(2, total - 1);
+      return createQuestion("Məntiq", `Sırada ${total} uşaq var. Aysel soldan ${position}-ci yerdədir. O, sağdan neçənci yerdədir?`, total - position + 1, [total - position, position, total - position + 2]);
+    },
+    () => {
+      const step = randomInteger(2, 5);
+      const visits = randomInteger(3, 6);
+      const lastDay = 1 + step * visits;
+      return createQuestion("Məntiq", `Şagird 1-ci gündən başlayaraq hər ${step} gündə bir dəfə idmana gedir: 1-ci, ${1 + step}-ci, ${1 + 2 * step}-ci günlərdə. ${lastDay}-ci gün də daxil olmaqla o, neçə dəfə idmana getmiş olur?`, visits + 1, [visits, visits + 2, lastDay]);
+    }
+  ];
+}
+
+function createTopicPool(topic, level) {
+  if (topic === "all") {
+    return level === "middle-school" ? createMiddleSchoolBank() : createAbituriyentBank();
+  }
+  const names = topicFactoryNames[topic] || [];
+  const factories = [
+    ...createMiddleSchoolFactories(),
+    ...createAbituriyentFactories(),
+    ...(topic === "mentiq" ? createMentiqFactories() : [])
+  ].filter(factory => names.includes(factory().topic));
+  if (!factories.length) return createTopicPool("all", level);
+
+  const pool = [];
+  while (pool.length < questionCount) {
+    factories.forEach(factory => pool.push(factory()));
+  }
+  return shuffle(pool).slice(0, questionCount);
 }
 
 function setError(message) {
@@ -471,6 +561,7 @@ function finishExam(expired = false) {
       name: attempt.name,
       phone: attempt.phone,
       level: attempt.level,
+      topic: attempt.topic,
       score,
       correct,
       wrong: incorrect,
@@ -484,7 +575,7 @@ function finishExam(expired = false) {
   const symbol = document.createElement("div");
   symbol.className = "result-symbol";
   symbol.setAttribute("aria-hidden", "true");
-  symbol.textContent = score >= 80 ? "✦" : score >= 50 ? "✓" : "↗";
+  symbol.textContent = score >= 80 ? "✓" : score >= 50 ? "✓" : "↗";
   const title = document.createElement("h2");
   title.id = "result-title";
   title.textContent = score >= 80 ? "Möhtəşəm nəticə!" : score >= 50 ? "Yaxşı irəliləyiş!" : "Öyrənməyə davam et!";
@@ -566,7 +657,7 @@ function finishExam(expired = false) {
 
 function startNewAttempt() {
   window.clearInterval(timerIntervalId);
-  const bank = attempt.level === "middle-school" ? createMiddleSchoolBank() : createAbituriyentBank();
+  const bank = createTopicPool(attempt.topic, attempt.level);
   attempt.questions = shuffle(bank).slice(0, questionCount);
   attempt.answers = Array(questionCount).fill(null);
   attempt.current = 0;
@@ -579,72 +670,83 @@ function startNewAttempt() {
   quizSection.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
-startForm.addEventListener("submit", event => {
-  event.preventDefault();
-  clearError();
-  const name = nameInput.value.trim().replace(/\s+/g, " ");
-  const phone = phoneInput.value.trim();
-  const digits = phone.replace(/\D/g, "");
-  const normalizedPhone = digits.startsWith("994") ? `0${digits.slice(3)}` : digits;
+if (startForm) {
+  startForm.addEventListener("submit", event => {
+    event.preventDefault();
+    clearError();
+    const name = nameInput.value.trim().replace(/\s+/g, " ");
+    const phone = phoneInput.value.trim();
+    const digits = phone.replace(/\D/g, "");
+    const normalizedPhone = digits.startsWith("994") ? `0${digits.slice(3)}` : digits;
 
-  if (name.length < 2) {
-    setError("Davam etmək üçün ad və soyadını daxil et.");
-    nameInput.focus();
-    return;
-  }
-  if (!/^0\d{9}$/.test(normalizedPhone)) {
-    setError("Mobil nömrəni 050 123 45 67 və ya +994 50 123 45 67 formatında daxil et.");
-    phoneInput.focus();
-    return;
-  }
+    if (name.length < 2) {
+      setError("Davam etmək üçün ad və soyadını daxil et.");
+      nameInput.focus();
+      return;
+    }
+    if (!/^0\d{9}$/.test(normalizedPhone)) {
+      setError("Mobil nömrəni 050 123 45 67 və ya +994 50 123 45 67 formatında daxil et.");
+      phoneInput.focus();
+      return;
+    }
 
-  const level = levelInput.value;
-  attempt = {
-    name,
-    phone,
-    level,
-    questions: [],
-    answers: Array(questionCount).fill(null),
-    current: 0,
-    finished: false
-  };
-  document.querySelector(".student-name-display").textContent = name;
-  document.querySelector(".student-level-display").textContent = level === "middle-school"
-    ? "Orta məktəb · 5–9-cu siniflər"
-    : "Abituriyent";
-  startForm.hidden = true;
-  quizSection.hidden = false;
-  startNewAttempt();
-});
+    const level = levelInput.value;
+    const topic = topicInput ? topicInput.value : "all";
+    attempt = {
+      name,
+      phone,
+      level,
+      topic,
+      questions: [],
+      answers: Array(questionCount).fill(null),
+      current: 0,
+      finished: false
+    };
+    document.querySelector(".student-name-display").textContent = name;
+    document.querySelector(".student-level-display").textContent = level === "middle-school"
+      ? "Orta məktəb · 5–9-cu siniflər"
+      : "Abituriyent";
+    document.querySelector(".student-topic-display").textContent = `Mövzu: ${topicLabels[topic] || "Bütün mövzular"}`;
+    startForm.hidden = true;
+    quizSection.hidden = false;
+    startNewAttempt();
+  });
+}
 
-previousButton.addEventListener("click", () => {
-  if (attempt.current === 0) return;
-  attempt.current -= 1;
-  renderQuestion();
-});
+if (previousButton) {
+  previousButton.addEventListener("click", () => {
+    if (attempt.current === 0) return;
+    attempt.current -= 1;
+    renderQuestion();
+  });
+}
 
-nextButton.addEventListener("click", () => {
-  if (attempt.current >= questionCount - 1) return;
-  attempt.current += 1;
-  renderQuestion();
-});
+if (nextButton) {
+  nextButton.addEventListener("click", () => {
+    if (attempt.current >= questionCount - 1) return;
+    attempt.current += 1;
+    renderQuestion();
+  });
+}
 
-finishButton.addEventListener("click", () => {
-  if (!attempt || attempt.finished) return;
-  const unanswered = attempt.answers.filter(answer => answer === null).length;
-  if (unanswered > 0 && !finishArmed) {
-    finishArmed = true;
-    finishButton.classList.add("is-confirming");
-    finishButton.textContent = "Yenə basaraq təsdiqlə";
-    const warning = document.createElement("p");
-    warning.className = "exam-error quiz-finish-warning";
-    warning.setAttribute("role", "status");
-    warning.textContent = `${unanswered} sual boşdur. Bitirmək üçün düyməni bir daha bas.`;
-    document.querySelector(".quiz-footer").after(warning);
-    return;
-  }
-  finishExam();
-});
+if (finishButton) {
+  finishButton.addEventListener("click", () => {
+    if (!attempt || attempt.finished) return;
+    const unanswered = attempt.answers.filter(answer => answer === null).length;
+    if (unanswered > 0 && !finishArmed) {
+      finishArmed = true;
+      finishButton.classList.add("is-confirming");
+      finishButton.textContent = "Yenə basaraq təsdiqlə";
+      const warning = document.createElement("p");
+      warning.className = "exam-error quiz-finish-warning";
+      warning.setAttribute("role", "status");
+      warning.textContent = `${unanswered} sual boşdur. Bitirmək üçün düyməni bir daha bas.`;
+      document.querySelector(".quiz-footer").after(warning);
+      return;
+    }
+    finishExam();
+  });
+}
 
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") updateTimer();

@@ -1,0 +1,356 @@
+/* ---------- Şəxsi Kabinet: yuxarı düymə ---------- */
+.topbar .dashboard-open {
+  gap: 10px;
+  min-height: 44px;
+  padding: 5px 18px 5px 5px;
+  border: 1px solid rgba(212, 168, 83, 0.45);
+  border-radius: 999px;
+  color: var(--text);
+  background: var(--bg-card);
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.topbar .dashboard-open .cabinet-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--bg);
+  background: var(--gold);
+}
+
+.topbar .dashboard-open .cabinet-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.topbar .dashboard-open .cabinet-label {
+  color: inherit;
+  font: inherit;
+}
+
+.topbar .dashboard-open:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  background: var(--gold-dim);
+}
+
+/* Dar ekranda yalnız ikon qalır, yazı ekran oxuyucuları üçün saxlanılır */
+@media (max-width: 1100px) {
+  .topbar .dashboard-open {
+    flex: 0 0 44px;
+    width: 44px;
+    padding: 0;
+  }
+
+  .topbar .dashboard-open .cabinet-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Şəxsi Kabinet: giriş pəncərəsi ---------- */
+.login-dialog {
+  padding: 0 32px 32px;
+  border-radius: 14px;
+}
+
+/* maskot üçün başlıq zolağı */
+.login-dialog .login-mascot {
+  width: calc(100% + 64px);
+  max-width: none;
+  height: 136px;
+  margin: 0 -32px 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-strong);
+  background-color: var(--bg-elevated);
+}
+
+.login-dialog .login-dialog-kicker {
+  margin-bottom: 6px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+}
+
+.login-dialog-tabs {
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+}
+
+.login-dialog .login-dialog-tabs button {
+  min-height: 42px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--text-muted);
+  background: transparent;
+  font-size: 13px;
+}
+
+.login-dialog .login-dialog-tabs button[aria-pressed="true"] {
+  border-bottom-color: var(--gold);
+  color: var(--gold-bright);
+  background: transparent;
+}
+
+.login-dialog .header-login-form label {
+  font-size: 12.5px;
+}
+
+.login-dialog .header-login-form input {
+  height: 46px;
+  font-size: 14px;
+}
+
+.login-dialog .login-dialog-submit {
+  min-height: 48px;
+  margin-top: 22px;
+  font-size: 14px;
+}
+
+@media (max-width: 580px) {
+  .login-dialog {
+    padding: 0 20px 26px;
+  }
+
+  .login-dialog .login-mascot {
+    width: calc(100% + 40px);
+    height: 120px;
+    margin: 0 -20px 18px;
+  }
+}
+
+/* maskot: gözlər açıqdır, şifrə yazılarkən yumulur */
+.login-dialog .login-mascot-closed-eye {
+  opacity: 0;
+}
+
+.login-dialog:has(input[type="password"]:focus) .login-mascot-closed-eye {
+  opacity: 1;
+}
+
+.login-dialog:has(input[type="password"]:focus) .login-mascot-eye-white,
+.login-dialog:has(input[type="password"]:focus) .login-mascot-pupil {
+  opacity: 0;
+}
+
+/* ağ gözlər və tünd bəbəklər: baxış istiqaməti aydın görünsün */
+.login-dialog .login-mascot-eye-white {
+  fill: #F4F1EA;
+}
+
+.login-dialog .login-mascot-pupil circle {
+  r: 5.5px;
+  fill: #14191D;
+}
+
+.login-mascot-head,
+.login-mascot-pupil {
+  transition: transform 90ms linear;
+}
+
+/* ---------- Giriş pəncərəsi ekrana scroll olmadan yerləşir ---------- */
+.login-dialog .login-mascot {
+  height: clamp(72px, 14dvh, 128px);
+  margin-bottom: clamp(8px, 1.8dvh, 18px);
+  padding: 8px 0;
+}
+
+.login-dialog {
+  max-height: calc(100dvh - 16px);
+  padding-bottom: clamp(14px, 3dvh, 28px);
+}
+
+.login-dialog .login-dialog-copy {
+  margin-top: 4px;
+}
+
+.login-dialog .login-dialog-tabs {
+  margin: clamp(8px, 1.8dvh, 18px) 0 clamp(4px, 1dvh, 12px);
+}
+
+.login-dialog .login-dialog-tabs button {
+  min-height: 36px;
+}
+
+.login-dialog .header-login-form label {
+  margin: clamp(6px, 1.2dvh, 12px) 0 4px;
+}
+
+.login-dialog .header-login-form input {
+  height: clamp(36px, 5.6dvh, 44px);
+}
+
+.login-dialog .login-dialog-submit {
+  min-height: clamp(40px, 6dvh, 46px);
+  margin-top: clamp(12px, 2dvh, 20px);
+}
+
+.login-dialog .login-dialog-message {
+  margin-top: 10px;
+  padding: 8px 10px;
+}
+
+/* Qeydiyyatda xanalar iki sütuna düzülür */
+.login-dialog:has([data-auth-mode="register"][aria-pressed="true"]) {
+  width: min(540px, calc(100vw - 16px));
+}
+
+.login-dialog:has([data-auth-mode="register"][aria-pressed="true"]) .header-login-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+  align-items: end;
+}
+
+.login-dialog:has([data-auth-mode="register"][aria-pressed="true"]) .header-login-form input {
+  min-width: 0;
+}
+
+.login-dialog:has([aria-pressed="true"][data-auth-mode="register"]) label[for="register-name"] { grid-area: 1 / 1; }
+.login-dialog:has([aria-pressed="true"][data-auth-mode="register"]) #register-name { grid-area: 2 / 1; }
+.login-dialog:has([aria-pressed="true"][data-auth-mode="register"]) label[for="register-email"] { grid-area: 1 / 2; }
+.login-dialog:has([aria-pressed="true"][data-auth-mode="register"]) #register-email { grid-area: 2 / 2; }
+.login-dialog:has([aria-pressed="true"][data-auth-mode="register"]) label[for="login-username"] { grid-area: 3 / 1 / 4 / 3; }
+.login-dialog:has([aria-pressed="true"][data-auth-mode="register"]) #login-username { grid-area: 4 / 1 / 5 / 3; }
+.login-dialog:has([aria-pressed="true"][data-auth-mode="register"]) label[for="login-password"] { grid-area: 5 / 1; }
+.login-dialog:has([aria-pressed="true"][data-auth-mode="register"]) #login-password { grid-area: 6 / 1; }
+.login-dialog:has([aria-pressed="true"][data-auth-mode="register"]) label[for="register-password-confirm"] { grid-area: 5 / 2; }
+.login-dialog:has([aria-pressed="true"][data-auth-mode="register"]) #register-password-confirm { grid-area: 6 / 2; }
+.login-dialog:has([aria-pressed="true"][data-auth-mode="register"]) .login-dialog-message,
+.login-dialog:has([aria-pressed="true"][data-auth-mode="register"]) .login-dialog-submit { grid-column: 1 / -1; }
+
+/* Alçaq ekranlar: maskot qalır, sadəcə kiçilir; izah mətni gizlənir */
+@media (max-height: 620px) {
+  .login-dialog .login-mascot {
+    height: clamp(62px, 13dvh, 80px);
+    margin-bottom: 8px;
+    padding: 3px 0;
+  }
+
+  .login-dialog .login-dialog-copy {
+    display: none;
+  }
+}
+
+/* Çox alçaq, amma enli ekranlar: maskot formanın solunda dayanır */
+@media (max-height: 520px) and (min-width: 760px) {
+  .login-dialog,
+  .login-dialog:has([data-auth-mode="register"][aria-pressed="true"]) {
+    width: min(740px, calc(100vw - 16px));
+    padding-top: 16px;
+    padding-left: 232px;
+  }
+
+  .login-dialog .login-mascot {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 200px;
+    height: 100%;
+    margin: 0;
+    padding: 16px;
+    border-right: 1px solid var(--line-strong);
+    border-bottom: 0;
+  }
+}
+
+/* ---------- Məxfilik razılığı ---------- */
+.login-dialog .login-consent {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: clamp(8px, 1.6dvh, 14px);
+}
+
+.login-dialog .header-login-form .login-consent input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.login-dialog .header-login-form .login-consent label {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 18px;
+  cursor: pointer;
+}
+
+.login-consent a {
+  color: var(--gold-bright);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-height: 620px) {
+  .login-dialog .login-dialog-kicker {
+    display: none;
+  }
+}
+
+/* ---------- Məxfilik siyasəti səhifəsi ---------- */
+.policy {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 20px 72px;
+}
+
+.policy-kicker {
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.policy h1 {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+.policy-date {
+  margin: 0 0 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.policy h2 {
+  margin: 28px 0 10px;
+  font-size: 18px;
+}
+
+.policy ul {
+  margin: 0;
+  padding-left: 20px;
+  list-style: disc;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.policy a {
+  color: var(--gold-bright);
+  text-decoration: underline;
+}

@@ -114,6 +114,7 @@
         name: exam.name,
         phone: exam.phone || (student ? student.phone : "050 000 00 00"),
         level: exam.level,
+        topic: exam.topic || "all",
         score: exam.score,
         correct,
         wrong: Math.max(0, 20 - correct - blank),

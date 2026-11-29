@@ -29,7 +29,7 @@
   const avatar = document.createElement("span");
   avatar.className = "lesson-chat-avatar";
   avatar.setAttribute("aria-hidden", "true");
-  avatar.textContent = "π";
+  avatar.textContent = "?";
   const headerCopy = document.createElement("div");
   headerCopy.className = "lesson-chat-header-copy";
   const title = document.createElement("h2");
@@ -101,7 +101,7 @@
     { terms: ["qiymet", "odenis", "ne qeder", "pul", "haqq"], text: "Dərsin dəqiq qiymətini öyrənmək üçün WhatsApp vasitəsilə müəllimlə əlaqə saxlaya bilərsiniz.", contact: true },
     { terms: ["saat", "cedvel", "vaxt", "ne vaxt", "qrafik"], text: "Dərs cədvəli şagirdin səviyyəsinə və boş yerlərə görə müəyyənləşdirilir. Uyğun vaxtı müəllimlə dəqiqləşdirin." },
     { terms: ["kimler", "sinif", "abituriyent", "usaq", "telebe", "yas"], text: "Hazırlıq 5–11-ci sinif şagirdləri və abituriyentlər üçün nəzərdə tutulub. Səviyyənizə uyğun qrup barədə müəllimlə danışa bilərsiniz." },
-    { terms: ["online", "onlayn", "sinaq", "imtahan", "test"], text: "Onlayn sınaqda təsadüfi seçilən 20 riyaziyyat sualı olur. Hər düzgün cavab 5% hesablanır; sualı boş saxlamaq və sonra geri qayıtmaq mümkündür. Nəticə sınağın sonunda görünür." },
+    { terms: ["online", "onlayn", "sinaq", "imtahan", "test"], text: "Onlayn sınaqda mövzu seçə bilərsiniz: Ədədlər, Cəbr, Həndəsə, Funksiyalar və ya Məntiq. Bütün mövzuları seçsəniz, suallar bankdan təsadüfi gəlir. 20 sual, hər düzgün cavab 5%; boş saxlanan suala sonra qayıtmaq olar." },
     { terms: ["metod", "nece oyren", "ders nece", "izah", "ezber"], text: "Dərslərdə əzbərçilikdən çox düşünmə və məntiqi anlama əsasdır. İzah şagirdin fərdi xüsusiyyətinə və öyrənmə tempinə uyğun qurulur." },
     { terms: ["tecrube", "sertifikasiya", "bal", "ugur", "netic"], text: "Rəna müəllimənin 19 illik pedaqoji təcrübəsi var. Saytda sertifikasiya balı 55, uğurlu nəticələr göstəricisi isə 98% olaraq təqdim edilib." },
     { terms: ["unvan", "adres", "mekteb", "harada", "yer"], text: "Rəna müəllimə 322 saylı tam orta məktəbdə riyaziyyat müəllimi kimi çalışır. Dərslərin keçirildiyi yer və formatı əvvəlcədən müəllimlə dəqiqləşdirmək yaxşıdır." },

@@ -220,6 +220,7 @@
 
     window.clearInterval(timerId);
     activeGame = gameId;
+    gamesSection.dataset.activeGame = gameId;
     score = 0;
     secondsLeft = roundDuration;
     gameScore.textContent = "0";

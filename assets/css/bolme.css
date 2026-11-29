@@ -1,0 +1,89 @@
+/* ---------- Mövzu bölməsinin səhifəsi (pages/bolme.html) ---------- */
+.section-page {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 40px 24px 88px;
+}
+
+.section-back {
+  display: inline-block;
+  padding: 10px 0;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  text-decoration: none;
+}
+
+.section-back:hover {
+  color: var(--gold-bright);
+}
+
+.section-view[hidden] {
+  display: none;
+}
+
+.section-view.topic {
+  display: block;
+}
+
+.section-title {
+  margin: 12px 0 24px;
+  color: var(--text);
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.section-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.section-body .topic-figure {
+  border: 1px solid rgba(232, 230, 225, 0.12);
+  border-radius: 10px;
+}
+
+.section-body .topic-list li {
+  border-top: 1px solid rgba(232, 230, 225, 0.12);
+  padding: 14px 0;
+  font-size: 15px;
+}
+
+.section-body .topic-list li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.section-quiz {
+  margin-top: 24px;
+}
+
+.section-materials {
+  margin-top: 56px;
+}
+
+.section-materials > h2 {
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(232, 230, 225, 0.18);
+  color: var(--text);
+  font-size: 20px;
+}
+
+@media (max-width: 700px) {
+  .section-page {
+    padding: 20px 16px 64px;
+  }
+
+  .section-body {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .section-quiz {
+    display: flex;
+    justify-content: center;
+  }
+}

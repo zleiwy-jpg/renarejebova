@@ -1,0 +1,348 @@
+/* Telefon və planşet düzəlişləri. Bütün stillərdən sonra yüklənir. */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* "Həll et" səhifəsi: kart nömrəsi öz kartının küncündə qalsın */
+.how-card {
+  position: relative;
+}
+
+@media (max-width: 760px) {
+  /* iPhone 16px-dən kiçik xanaya toxunanda səhifəni böyüdür */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  .eyebrow,
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+
+  .ready-badge {
+    font-size: 11px;
+  }
+
+  /* Menyu: yığcam, ekrana sığır */
+  .topbar .main-nav.open {
+    max-height: calc(100dvh - 92px) !important;
+    overflow-y: auto !important;
+    gap: 2px !important;
+    min-width: 220px !important;
+    padding: 8px !important;
+  }
+
+  .topbar .main-nav.open .nav-link {
+    min-height: 44px;
+    display: flex !important;
+    align-items: center;
+    padding: 8px 16px !important;
+    font-size: 15px !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+
+  .footer-admin {
+    min-height: 40px;
+  }
+
+  .policy a {
+    display: inline-block;
+    padding: 6px 0;
+  }
+
+  /* Çat: baloncuq mətni örtməsin */
+  .lesson-chat-prompt {
+    display: none !important;
+  }
+
+  .lesson-chat-toggle {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: 50px;
+    height: 50px;
+  }
+
+  .lesson-chat-panel .lesson-chat-close {
+    width: 40px;
+    height: 40px;
+  }
+
+  .lesson-chat-panel .lesson-chat-message,
+  .lesson-chat-panel .lesson-chat-contact {
+    font-size: 13.5px;
+  }
+
+  .lesson-chat-panel .lesson-chat-header-copy p,
+  .lesson-chat-panel .lesson-chat-online {
+    font-size: 11.5px;
+  }
+
+  .lesson-chat-panel .lesson-chat-suggestions button {
+    min-height: 38px;
+    font-size: 12.5px;
+  }
+
+  .lesson-chat-panel .lesson-chat-form input,
+  .lesson-chat-panel .lesson-chat-form button {
+    height: 44px;
+  }
+
+  .lesson-chat-panel .lesson-chat-form button {
+    width: 44px;
+  }
+
+  /* Onlayn sınaq */
+  .exam-intro > p {
+    font-size: 14px;
+  }
+
+  .exam-intro .exam-facts span,
+  .exam-intro .exam-facts i {
+    font-size: 12px;
+  }
+
+  .exam-card .exam-card-heading p,
+  .exam-card .exam-field > span {
+    font-size: 13px;
+  }
+
+  .exam-card .exam-field small,
+  .exam-card .skip-hint,
+  .exam-card .answered-count,
+  .exam-card .question-topic,
+  .exam-card .question-state {
+    font-size: 12px;
+  }
+
+  .exam-card .exam-primary,
+  .exam-card .exam-secondary {
+    min-height: 48px;
+    font-size: 14px !important;
+  }
+
+  .exam-card .quiz-topline {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .exam-card .quiz-student {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+
+  .exam-card .quiz-student span {
+    margin: 0;
+    font-size: 12px;
+  }
+
+  .exam-card .quiz-student .student-name-display {
+    width: 100%;
+    font-size: 18px;
+  }
+
+  .exam-card .quiz-tools {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .exam-card .timer-copy small {
+    font-size: 10px;
+  }
+
+  .exam-card .quiz-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .exam-card .quiz-actions {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .exam-card .quiz-actions button:not([hidden]) {
+    flex: 1;
+    justify-content: center;
+  }
+
+  /* Oyunlar: ekranda daha çox yer */
+  .games-section .game-exit {
+    min-height: 44px;
+  }
+}
+
+/* Telefon yan tutulanda sabit menyu ekranın çox hissəsini tutmasın */
+@media (max-height: 500px) and (orientation: landscape) {
+  .topbar,
+  .has-scroll-header .topbar {
+    position: absolute;
+  }
+
+  .lesson-chat-prompt {
+    display: none !important;
+  }
+}
+
+/* ---------- Telefonda mövzular və oyunlar yan-yana ---------- */
+@media (max-width: 760px) {
+  /* Mövzular: 2 x 2 */
+  #movzular .topics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  #movzular .topic-figure {
+    padding: 8px 4px;
+  }
+
+  #movzular .topic-figure text {
+    font-size: 15px;
+  }
+
+  #movzular .topic-figure text.label {
+    font-size: 17px;
+  }
+
+  #movzular .topic-body {
+    padding: 12px 10px 2px;
+  }
+
+  #movzular .topic-meta {
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 8px;
+    font-size: 11px;
+  }
+
+  #movzular .topic-title {
+    min-height: 2.6em;
+    margin-bottom: 8px;
+    font-size: 14.5px;
+    letter-spacing: -0.2px;
+    overflow-wrap: anywhere;
+  }
+
+  #movzular .topic-text {
+    display: none;
+  }
+
+  #movzular .topic-list li {
+    padding: 7px 0;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  #movzular .topic-link {
+    gap: 6px;
+    min-height: 46px;
+    font-size: 12px;
+  }
+
+  /* Oyunlar: ikisi yan-yana, üçüncüsü altda enli kart */
+  .games-section .games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 10px;
+    max-width: none;
+    margin-top: 24px;
+    padding-bottom: 9px;
+  }
+
+  .games-section .game-card {
+    border-width: 3px;
+    border-radius: 20px;
+    box-shadow: 0 6px 0 var(--c-dark);
+  }
+
+  .games-section .game-figure {
+    padding: 6px 4px 2px;
+  }
+
+  .games-section .game-body {
+    padding: 10px 8px 12px;
+  }
+
+  .games-section .game-name {
+    font-size: 16px;
+  }
+
+  .games-section .game-card-copy,
+  .games-section .game-chips {
+    display: none;
+  }
+
+  .games-section .game-card-action {
+    min-height: 44px;
+    margin-top: 10px;
+    border-radius: 14px;
+    font-size: 16px;
+  }
+
+  .games-section .game-card:nth-child(3) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+
+  .games-section .game-card:nth-child(3) .game-figure {
+    display: flex;
+    flex: 0 0 48%;
+    align-items: center;
+  }
+
+  .games-section .game-card:nth-child(3) .game-body {
+    justify-content: center;
+  }
+
+  .games-section .game-card:nth-child(3) .game-card-action {
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 620px) {
+  #movzular.mix-sec {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .games-section {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  /* Endirim lövhəsi də yığcam qalsın */
+  .games-section .games-offer {
+    flex-direction: row;
+    gap: 10px;
+    padding: 12px;
+    text-align: left;
+  }
+
+  .games-section .games-trophy {
+    display: none;
+  }
+
+  .games-section .games-offer p {
+    font-size: 12.5px;
+  }
+
+  .games-section .games-offer .games-offer-title {
+    font-size: 15px;
+  }
+
+  .games-section .games-offer-value {
+    width: 62px;
+    height: 62px;
+    border-width: 3px;
+    font-size: 19px;
+  }
+}

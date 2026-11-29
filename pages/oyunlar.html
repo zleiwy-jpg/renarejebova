@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@700&family=Poppins:wght@800&family=STIX+Two+Math&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="../assets/img/nav_logo.png" fetchpriority="high">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/sinaq.css">
   <link rel="stylesheet" href="../assets/css/theme.css">
@@ -16,69 +17,131 @@
   <link rel="stylesheet" href="../assets/css/mix.css">
   <link rel="stylesheet" href="../assets/css/typography.css">
   <link rel="stylesheet" href="../assets/css/visual.css">
-  <link rel="stylesheet" href="../assets/css/preloader.css?v=8">
-  <link rel="stylesheet" href="../assets/css/ranking.css?v=3">
+  <link rel="stylesheet" href="../assets/css/cabinet.css?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/games.css?v=3">
+  <link rel="stylesheet" href="../assets/css/background.css">
+  <link rel="stylesheet" href="../assets/css/materials.css">
+  <link rel="stylesheet" href="../assets/css/mobile.css">
+  <link rel="stylesheet" href="../assets/css/footer.css">
 </head>
 <body>
-  <script src="../assets/js/preloader.js?v=8"></script>
-    <script src="../assets/js/ranking.js?v=3" defer></script>
-<div class="page-glow page-glow-one"></div>
-  <div class="page-glow page-glow-two"></div>
   <header class="topbar">
     <a class="brand" href="../index.html" aria-label="Rəna Rəcəbova.az ana səhifə"><img class="brand-logo" src="../assets/img/nav_logo.png" alt="Rəna Rəcəbova.az"></a>
     <nav class="main-nav" aria-label="Əsas menyu">
       <a class="nav-link" href="../index.html">Ana səhifə</a>
       <a class="nav-link" href="hell-et.html">Həll et</a>
       <a class="nav-link" href="movzular.html">Mövzular</a>
+      <a class="nav-link" href="materiallar.html">Materiallar</a>
       <a class="nav-link active" href="oyunlar.html" aria-current="page">Oyunlar</a>
       <a class="nav-link" href="sinaq.html">Online sınaq</a>
       <a class="nav-link" href="haqqimda.html">Haqqımda</a>
       <a class="nav-link nav-wa" href="elaqe.html">Əlaqə</a>
     </nav>
-    <a class="dashboard-open" href="../index.html?login=1"><span aria-hidden="true">∑</span> Daxil ol</a>
+    <a class="dashboard-open" href="../index.html?login=1" title="Şəxsi Kabinet"><span class="cabinet-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"></path></svg></span><span class="cabinet-label">Şəxsi Kabinet</span></a>
     <button class="menu-toggle" type="button" aria-label="Menyunu aç" aria-expanded="false"><span></span><span></span></button>
   </header>
 
   <main>
     <section class="games-section" id="oyunlar" aria-labelledby="games-title">
-      <div class="games-poster">
-        <div class="games-poster-copy">
-          <div class="eyebrow section-eyebrow"><span class="eyebrow-dot"></span> RİYAZİYYAT OYUNLARI · XÜSUSİ TƏKLİF</div>
-          <h1 id="games-title">Rekordu yenilə,<span>15% endirim qazan!</span></h1>
+      <span class="games-deco games-deco--1" aria-hidden="true">+</span>
+      <span class="games-deco games-deco--2" aria-hidden="true">÷</span>
+      <span class="games-deco games-deco--3" aria-hidden="true">×</span>
+      <span class="games-deco games-deco--4" aria-hidden="true">π</span>
+
+      <header class="games-head">
+        <p class="games-kicker">Oyna və öyrən!</p>
+        <h1 class="games-title" id="games-title">Riyaziyyat <span>oyunları</span></h1>
+        <p class="games-intro">Oyununu seç, 45 saniyədə mümkün qədər çox xal topla!</p>
+      </header>
+
+      <div class="games-offer">
+        <svg class="games-trophy" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <path d="M26 22H12c0 18 8 27 20 28M74 22h14c0 18-8 27-20 28" fill="none" stroke="#E8890C" stroke-width="7" stroke-linecap="round"/>
+          <path d="M24 12h52v26c0 18-11 30-26 30S24 56 24 38Z" fill="#FF922B"/>
+          <path d="M43 66h14v14H43Z" fill="#E8890C"/><rect x="28" y="78" width="44" height="14" rx="5" fill="#1F2150"/>
+          <path transform="translate(50 36) scale(1.4)" fill="#FFF" d="M0-10 3-3.5 10-3 4.5 2 6 9.5 0 5.5-6 9.5-4.500 2-10-3-3-3.500Z"/>
+        </svg>
+        <div class="games-offer-copy">
+          <p class="games-offer-title">Rekordu yenilə, 15% endirim qazan!</p>
           <p>45 saniyəlik oyunlarda xalını artır, öz rekordunu qır və mükafat uğrunda yarış.</p>
-          <a class="games-poster-action" href="#game-cards">Oyuna başla <span aria-hidden="true">→</span></a>
         </div>
-        <div class="games-poster-badge" aria-label="15 faiz endirim">
-          <span>REKORDUNU QIR</span>
-          <strong>15<small>%</small></strong>
-          <b>ENDİRİM</b>
-        </div>
-        <span class="games-poster-math" aria-hidden="true">∑ &nbsp; × &nbsp; √</span>
+        <strong class="games-offer-value" aria-hidden="true">15%</strong>
       </div>
-      <div class="games-grid-heading">
-        <div><span>3 QISA RİYAZİYYAT OYUNU</span><h3>Oyununu seç, başla!</h3></div>
-        <span class="games-grid-note"><i aria-hidden="true"></i> 45 saniyəlik raundlar</span>
-      </div>
+
       <div class="games-grid" id="game-cards" role="group" aria-label="Oyun seç">
-        <button class="game-card" type="button" data-game-start="sprint" data-mark="±">
-          <span class="game-card-top"><span class="game-card-icon" aria-hidden="true">±</span><span class="game-card-number">01 <i>/ 03</i></span></span>
-          <span class="game-card-tag">45 saniyə · sürət</span>
-          <strong>Hesab sprinti</strong><span class="game-card-copy">Əməliyyatları mümkün qədər tez həll et.</span>
-          <span class="game-card-action">Oyuna başla <span aria-hidden="true">→</span></span>
+        <button class="game-card" type="button" data-game-start="sprint">
+          <span class="game-figure">
+          <svg viewBox="0 0 200 150" aria-hidden="true" focusable="false">
+            <path transform="translate(30 30) scale(1.2)" fill="#FFD43B" d="M0-10 3-3.5 10-3 4.5 2 6 9.5 0 5.5-6 9.5-4.500 2-10-3-3-3.500Z"/><path transform="translate(172 112) scale(0.9)" fill="#FFD43B" d="M0-10 3-3.5 10-3 4.5 2 6 9.5 0 5.5-6 9.5-4.500 2-10-3-3-3.500Z"/><path transform="translate(162 24) scale(0.7)" fill="#FFF" d="M0-10 3-3.5 10-3 4.5 2 6 9.5 0 5.5-6 9.5-4.500 2-10-3-3-3.500Z"/>
+            <g stroke="#FFF" stroke-width="5" stroke-linecap="round" opacity="0.7"><path d="M22 96h24M34 114h30M18 132h18"/></g>
+            <g class="float"><g transform="rotate(38 105 75)">
+              <path fill="#FFD43B" d="M90 112q15 40 30 0Z" transform="translate(0 2)"/><path fill="#FF4D4F" d="M97 114q8 24 16 0Z"/>
+              <path fill="#1F2150" d="M82 78 62 112l24-6ZM128 78l20 34-24-6Z"/>
+              <path fill="#FFF" d="M105 8c26 18 32 62 20 106H85C73 70 79 26 105 8Z"/>
+              <path fill="#E8416C" d="M105 8c10 7 17 18 21 30H84c4-12 11-23 21-30Z"/>
+              <circle cx="105" cy="68" r="23" fill="#B8E3FF" stroke="#1F2150" stroke-width="4"/>
+              <circle cx="97" cy="64" r="4.5" fill="#1F2150"/><circle cx="113" cy="64" r="4.5" fill="#1F2150"/><circle cx="99" cy="62" r="2" fill="#FFF"/><circle cx="115" cy="62" r="2" fill="#FFF"/><path d="M96 76q9 9 18 0" fill="none" stroke="#1F2150" stroke-width="3.5" stroke-linecap="round"/>
+            </g></g>
+            <g transform="rotate(-9 45 62)"><rect x="12" y="46" width="66" height="32" rx="12" fill="#FFF"/><text x="45" y="69" font-size="20" fill="#C2410C">7×8</text></g>
+          </svg>
+          </span>
+          <span class="game-body">
+            <strong class="game-name">Hesab sprinti</strong>
+            <span class="game-card-copy">Raket kimi sürətli ol! Əməliyyatları tez həll et.</span>
+            <span class="game-chips"><span>+ − ×</span><span>45 saniyə</span><span>+10 xal</span></span>
+            <span class="game-card-action">Oyna <span aria-hidden="true">▶</span></span>
+          </span>
         </button>
-        <button class="game-card" type="button" data-game-start="equation" data-mark="x = ?">
-          <span class="game-card-top"><span class="game-card-icon" aria-hidden="true">x = ?</span><span class="game-card-number">02 <i>/ 03</i></span></span>
-          <span class="game-card-tag">45 saniyə · cəbr</span>
-          <strong>Tənlik ustası</strong><span class="game-card-copy">x-in qiymətini tap, tənlikləri aç.</span>
-          <span class="game-card-action">Oyuna başla <span aria-hidden="true">→</span></span>
+        <button class="game-card" type="button" data-game-start="equation">
+          <span class="game-figure">
+          <svg viewBox="0 0 200 150" aria-hidden="true" focusable="false">
+            <path transform="translate(32 108) scale(1)" fill="#FFD43B" d="M0-10 3-3.5 10-3 4.5 2 6 9.5 0 5.5-6 9.5-4.500 2-10-3-3-3.500Z"/><path transform="translate(174 40) scale(1.2)" fill="#FFD43B" d="M0-10 3-3.5 10-3 4.5 2 6 9.5 0 5.5-6 9.5-4.500 2-10-3-3-3.500Z"/>
+            <ellipse cx="100" cy="138" rx="52" ry="7" fill="#1F2150" opacity="0.25"/>
+            <g class="float">
+              <rect x="56" y="52" width="88" height="76" rx="18" fill="#FFD43B"/>
+              <rect x="48" y="42" width="104" height="22" rx="9" fill="#FFE98A"/>
+              <text x="100" y="34" font-size="38" fill="#FFF">x = ?</text>
+              <circle cx="82" cy="86" r="8" fill="#1F2150"/><circle cx="118" cy="86" r="8" fill="#1F2150"/><circle cx="84" cy="84" r="2" fill="#FFF"/><circle cx="120" cy="84" r="2" fill="#FFF"/>
+              <path d="M84 104q16 18 32 0Z" fill="#1F2150"/><path d="M93 111q7-5 14 0-7 6-14 0Z" fill="#FF6B81"/>
+              <circle cx="70" cy="103" r="6" fill="#FF8FAB"/><circle cx="130" cy="103" r="6" fill="#FF8FAB"/>
+            </g>
+            <g transform="rotate(-12 28 56)"><circle cx="28" cy="56" r="18" fill="#FFF"/><text x="28" y="64" font-size="24" fill="#5B37D6">+</text></g>
+            <g transform="rotate(10 172 98)"><circle cx="172" cy="98" r="18" fill="#FFF"/><text x="172" y="106" font-size="24" fill="#5B37D6">=</text></g>
+          </svg>
+          </span>
+          <span class="game-body">
+            <strong class="game-name">Tənlik ustası</strong>
+            <span class="game-card-copy">Sirli x harada gizlənib? Tənliyi aç və tap!</span>
+            <span class="game-chips"><span>Tənliklər</span><span>45 saniyə</span><span>+10 xal</span></span>
+            <span class="game-card-action">Oyna <span aria-hidden="true">▶</span></span>
+          </span>
         </button>
-        <button class="game-card" type="button" data-game-start="fractions" data-mark="½">
-          <span class="game-card-top"><span class="game-card-icon" aria-hidden="true">½</span><span class="game-card-number">03 <i>/ 03</i></span></span>
-          <span class="game-card-tag">45 saniyə · kəsrlər</span>
-          <strong>Kəsr dueli</strong><span class="game-card-copy">İki kəsri müqayisə et, böyüyünü seç.</span>
-          <span class="game-card-action">Oyuna başla <span aria-hidden="true">→</span></span>
+        <button class="game-card" type="button" data-game-start="fractions">
+          <span class="game-figure">
+          <svg viewBox="0 0 200 150" aria-hidden="true" focusable="false">
+            <path transform="translate(28 34) scale(1)" fill="#FFD43B" d="M0-10 3-3.5 10-3 4.5 2 6 9.5 0 5.5-6 9.5-4.500 2-10-3-3-3.500Z"/><path transform="translate(176 122) scale(1.1)" fill="#FFD43B" d="M0-10 3-3.5 10-3 4.5 2 6 9.5 0 5.5-6 9.5-4.500 2-10-3-3-3.500Z"/>
+            <g class="float">
+              <path d="M94 78V18A60 60 0 1 0 154 78Z" fill="#E8A33D"/>
+              <path d="M94 78V28A50 50 0 1 0 144 78Z" fill="#FFD96A"/>
+              <path d="M94 78V19M94 78H35M94 78v59" stroke="#E8A33D" stroke-width="4"/>
+              <g fill="#E8416C"><circle cx="68" cy="52" r="9"/><circle cx="62" cy="108" r="9"/><circle cx="125" cy="104" r="9"/></g>
+              <circle cx="80" cy="84" r="6" fill="#1F2150"/><circle cx="108" cy="84" r="6" fill="#1F2150"/><circle cx="82" cy="82" r="2" fill="#FFF"/><circle cx="110" cy="82" r="2" fill="#FFF"/><path d="M83 97q11 11 22 0" fill="none" stroke="#1F2150" stroke-width="4" stroke-linecap="round"/>
+              <path d="M108 64V10a54 54 0 0 1 54 54Z" fill="#FFD96A" stroke="#E8A33D" stroke-width="8" stroke-linejoin="round" transform="translate(6 -2)"/>
+              <circle cx="132" cy="42" r="8" fill="#E8416C"/>
+            </g>
+            <rect x="148" y="72" width="40" height="34" rx="12" fill="#FFF"/><text x="168" y="97" font-size="24" fill="#087F5B">¾</text>
+          </svg>
+          </span>
+          <span class="game-body">
+            <strong class="game-name">Kəsr dueli</strong>
+            <span class="game-card-copy">Hansı pay daha böyükdür? Düzgün kəsri seç!</span>
+            <span class="game-chips"><span>Kəsrlər</span><span>45 saniyə</span><span>+10 xal</span></span>
+            <span class="game-card-action">Oyna <span aria-hidden="true">▶</span></span>
+          </span>
         </button>
       </div>
+
       <div class="game-arena" hidden aria-labelledby="game-title">
         <div class="game-arena-header">
           <div><p class="game-arena-kicker">SƏNİN RAUNDUN</p><h3 id="game-title"></h3></div>
@@ -108,16 +171,50 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <a class="brand footer-brand" href="../index.html" aria-label="Rəna Rəcəbova.az ana səhifə"><img class="brand-logo" src="../assets/img/nav_logo.png" alt="Rəna Rəcəbova.az"></a>
-    <span>Riyaziyyatı anlamaq üçün yeni bir yol.</span>
-    <a class="contact-button" href="https://wa.me/994707160585" target="_blank" rel="noopener noreferrer">WhatsApp ilə yaz</a>
-    <span>© 2026 Rəna Rəcəbova.az</span>
+  <footer class="site-footer">
+    <div class="site-footer-inner site-footer-columns">
+      <div class="site-footer-brand">
+        <a class="site-footer-logo" href="../index.html" aria-label="Rəna Rəcəbova.az ana səhifə"><img src="../assets/img/nav_logo.png" alt="Rəna Rəcəbova.az"></a>
+        <p class="site-footer-about">Riyaziyyatı anlamaq üçün yeni bir yol. 5–11-ci siniflər üçün mövzular, sınaqlar və oyunlar.</p>
+      </div>
+      <nav aria-label="Alt menyu">
+        <h2>Bölmələr</h2>
+        <ul class="site-footer-links">
+          <li><a href="../index.html">Ana səhifə</a></li>
+          <li><a href="hell-et.html">Həll et</a></li>
+          <li><a href="movzular.html">Mövzular</a></li>
+          <li><a href="materiallar.html">Materiallar</a></li>
+          <li><a href="oyunlar.html">Oyunlar</a></li>
+          <li><a href="sinaq.html">Online sınaq</a></li>
+          <li><a href="haqqimda.html">Haqqımda</a></li>
+          <li><a href="elaqe.html">Əlaqə</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Əlaqə</h2>
+        <a class="site-footer-phone" href="https://wa.me/994707160585" target="_blank" rel="noopener noreferrer">+994 70 716 05 85</a>
+        <p class="site-footer-note">WhatsApp ilə yazın</p>
+        <div class="site-footer-socials">
+            <a class="is-instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+            <a class="is-tiktok" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+            <a class="is-whatsapp" href="https://wa.me/994707160585" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6a12 12 0 0 0 5.9 1.5h.1c6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.7-8.4ZM12.1 21.8h-.1a9.9 9.9 0 0 1-5.1-1.4l-.4-.2-3.7 1 1-3.6-.3-.4a9.8 9.8 0 0 1-1.5-5.2c0-5.500 4.500-10 10-10 2.700 0 5.200 1.100 7.100 2.900a10 10 0 0 1 2.900 7.100c0 5.300-4.400 9.800-9.900 9.800Zm5.500-7.400c-.3-.1-1.700-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.8.9-.9 1.100-.2.2-.3.2-.6.1-.3-.1-1.200-.4-2.300-1.400-.9-.8-1.400-1.700-1.600-2-.2-.3 0-.4.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.600-.9-2.200-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.400s1 2.800 1.100 3c.1.2 2 3.100 4.800 4.300.7.3 1.200.5 1.600.6.7.2 1.300.2 1.800.1.6-.1 1.700-.7 1.900-1.400.2-.7.2-1.300.1-1.400-.1-.1-.3-.2-.6-.3Z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer-inner">
+      <div class="site-footer-bottom">
+        <p>© 2026 Rəna Rəcəbova.az</p>
+        <nav aria-label="Əlavə keçidlər">
+          <a href="mexfilik.html">Məxfilik siyasəti</a>
+        </nav>
+      </div>
+    </div>
   </footer>
   <script src="../assets/js/games.js"></script>
   <script src="../assets/js/data-store.js"></script>
   <script src="../assets/js/site-nav.js"></script>
   <script src="../assets/js/chat.js"></script>
+  <script src="../assets/js/background.js"></script>
 </body>
 </html>
 

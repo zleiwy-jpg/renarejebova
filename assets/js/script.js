@@ -89,8 +89,6 @@ const loginDialogSubmitLabel = document.querySelector(".login-dialog-submit-labe
 const loginUsernameLabel = document.querySelector('label[for="login-username"]');
 const loginPassword = document.querySelector("#login-password");
 const loginPasswordConfirm = document.querySelector("#register-password-confirm");
-const loginMascot = document.querySelector(".login-mascot");
-const loginMascotPupils = [...document.querySelectorAll(".login-mascot-pupil")];
 const authModeButtons = [...document.querySelectorAll("[data-auth-mode]")];
 const registerOnlyFields = [...document.querySelectorAll(".register-only")];
 
@@ -114,31 +112,9 @@ if (loginDialog && dashboardOpen && loginDialogClose && headerLoginForm && login
     loginDialogSubmitLabel.textContent = isRegister ? "Qeydiyyatdan keç" : "Daxil ol";
     loginUsernameLabel.textContent = isRegister ? "İstifadəçi adı" : "E-poçt və ya istifadəçi adı";
     loginPassword.autocomplete = isRegister ? "new-password" : "current-password";
-    loginMascot.classList.remove("is-shy");
-    loginMascotPupils.forEach(pupil => pupil.setAttribute("transform", "translate(0 0)"));
     loginDialogMessage.hidden = true;
     headerLoginForm.reset();
   }
-
-  loginDialog.addEventListener("pointermove", event => {
-    if (loginMascot.classList.contains("is-shy")) return;
-    const bounds = loginMascot.getBoundingClientRect();
-    const x = Math.max(-2.5, Math.min(2.5, ((event.clientX - bounds.left) / bounds.width - .5) * 8));
-    const y = Math.max(-2, Math.min(2, ((event.clientY - bounds.top) / bounds.height - .5) * 6));
-    loginMascotPupils.forEach(pupil => pupil.setAttribute("transform", `translate(${x} ${y})`));
-  });
-
-  headerLoginForm.addEventListener("focusin", event => {
-    loginMascot.classList.toggle("is-shy", event.target.type === "password");
-  });
-  headerLoginForm.addEventListener("focusout", () => {
-    window.requestAnimationFrame(() => {
-      loginMascot.classList.toggle(
-        "is-shy",
-        document.activeElement === loginPassword || document.activeElement === loginPasswordConfirm
-      );
-    });
-  });
 
   authModeButtons.forEach(button => {
     button.addEventListener("click", () => setAuthMode(button.dataset.authMode));
@@ -201,6 +177,40 @@ if (loginDialog && dashboardOpen && loginDialogClose && headerLoginForm && login
       : "Giriş müraciətiniz qeydə alındı.";
     loginDialogMessage.hidden = false;
   });
+
+  // Maskotun göz bəbəkləri siçanın (və ya barmağın) istiqamətinə baxır
+  const mascot = loginDialog.querySelector(".login-mascot");
+  const pupils = [...loginDialog.querySelectorAll(".login-mascot-pupil")];
+  const head = loginDialog.querySelector(".login-mascot-head");
+
+  function lookAt(event) {
+    if (!loginDialog.open || !mascot) return;
+    const matrix = mascot.getScreenCTM();
+    if (!matrix) return;
+    // Kursorun yerini SVG koordinatlarına çeviririk
+    const target = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+
+    // Üz də həmin tərəfə bir az dönür (90, 60 üzün mərkəzidir)
+    const turnX = Math.max(-1, Math.min(1, (target.x - 90) / 250));
+    const turnY = Math.max(-1, Math.min(1, (target.y - 60) / 250));
+    head?.setAttribute("transform", `translate(${(turnX * 10).toFixed(2)} ${(turnY * 6).toFixed(2)}) rotate(${(turnX * 8).toFixed(2)} 90 60)`);
+
+    pupils.forEach(pupil => {
+      const eye = pupil.querySelector("circle");
+      const dx = target.x - eye.cx.baseVal.value;
+      const dy = target.y - eye.cy.baseVal.value;
+      const distance = Math.hypot(dx, dy);
+      // Kursor gözə yaxınlaşdıqca bəbək mərkəzə qayıdır, uzaqda isə gözün kənarında qalır
+      const reach = Math.min(distance / 40, 1);
+      const x = distance ? (dx / distance) * 4.5 * reach : 0;
+      const y = distance ? (dy / distance) * 6 * reach : 0;
+      pupil.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+    });
+  }
+
+  document.addEventListener("pointermove", lookAt, { passive: true });
+  document.addEventListener("pointerdown", lookAt, { passive: true });
+  document.addEventListener("dragover", lookAt, { passive: true });
 }
 
 function tokenize(source) {
@@ -553,18 +563,8 @@ function showServerBusyModal() {
     serverBusyDialog.setAttribute("aria-labelledby", "busy-dialog-title");
     serverBusyDialog.innerHTML = `
       <button class="busy-dialog-close" type="button" aria-label="Bağla">×</button>
-      <div class="busy-anim" aria-hidden="true">
-        <span class="busy-ring"></span>
-        <span class="busy-core">🛠️</span>
-        <span class="busy-orbit busy-orbit-1">＋</span>
-        <span class="busy-orbit busy-orbit-2">−</span>
-        <span class="busy-orbit busy-orbit-3">×</span>
-        <span class="busy-orbit busy-orbit-4">÷</span>
-      </div>
-      <p class="busy-kicker">BİR AZ SƏBİR</p>
-      <h3 class="busy-title" id="busy-dialog-title">VALEH ÜZƏRİNDƏ İŞLƏYİR</h3>
-      <p class="busy-copy">Səbirli olun :)</p>
-      <div class="busy-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h3 class="busy-title" id="busy-dialog-title">Həll edilir</h3>
+      <p class="busy-copy">Bir az gözləyin.</p>
     `;
     serverBusyDialog.querySelector(".busy-dialog-close").addEventListener("click", () => serverBusyDialog.close());
     serverBusyDialog.addEventListener("click", event => {
@@ -777,3 +777,376 @@ document.querySelector(".draw-recognize").addEventListener("click", event => {
 input.addEventListener("keydown", event => {
   if ((event.ctrlKey || event.metaKey) && event.key === "Enter") solveButton.click();
 });
+
+const lessonPlayer = document.querySelector(".hero-player");
+
+if (lessonPlayer) {
+  const LESSON_NS = "http://www.w3.org/2000/svg";
+  const lessonRand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const lessonEase = p => p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+  const lessonTf = (cx, cy, s) => `translate(${cx} ${cy}) scale(${s.toFixed(3)}) translate(${-cx} ${-cy})`;
+  const lessonQuery = selector => lessonPlayer.querySelector(selector);
+
+  class LessonStop {}
+  let lessonToken = 0;
+  let lessonBasket = [];
+  let lessonNeneBasket = [];
+  let lessonProblem = null;
+
+  const lessonAppleDef = (id, gradient) => `<g id="${id}">
+  <path d="M0 -6 C-7 -13 -21 -12 -21 3 C-21 17 -11 21 0 16 C11 21 21 17 21 3 C21 -12 7 -13 0 -6Z" fill="url(#${gradient})"/>
+  <path d="M12 -2 Q17 6 10 16 Q18 10 12 -2Z" fill="#000" opacity=".15"/>
+  <ellipse cx="-11" cy="2" rx="3.5" ry="6" fill="#fff" opacity=".35" transform="rotate(20 -11 2)"/>
+  <path d="M0 -6 Q1 -14 6 -19" stroke="#4E342E" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M4 -14 Q12 -25 22 -20 Q14 -10 4 -14Z" fill="url(#lessonLeaf)"/>
+</g>`;
+
+  const LESSON_DEFS = `<defs>
+  <radialGradient id="lessonRed" cx="35%" cy="30%" r="75%">
+    <stop offset="0" stop-color="#FFA08F"/><stop offset=".4" stop-color="#D94A3F"/><stop offset="1" stop-color="#6E0F0F"/>
+  </radialGradient>
+  <radialGradient id="lessonGreen" cx="35%" cy="30%" r="75%">
+    <stop offset="0" stop-color="#F1FBC4"/><stop offset=".45" stop-color="#9CCC65"/><stop offset="1" stop-color="#33691E"/>
+  </radialGradient>
+  <linearGradient id="lessonLeaf" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#9CCC65"/><stop offset="1" stop-color="#2E7D32"/>
+  </linearGradient>
+  <linearGradient id="lessonWicker" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C58B4E"/><stop offset="1" stop-color="#7A4F26"/>
+  </linearGradient>
+  ${lessonAppleDef("lessonApRed", "lessonRed")}
+  ${lessonAppleDef("lessonApGreen", "lessonGreen")}
+</defs>`;
+
+  const lessonColorAt = index => (index % 3 === 1 ? "#lessonApGreen" : "#lessonApRed");
+  const lessonBasketShift = 300;
+  const lessonBasketPos = index => ({ x: 60 + (index % 5) * 20, y: 306 - Math.floor(index / 5) * 18 });
+  const lessonBasketGlobalPos = index => {
+    const position = lessonBasketPos(index);
+    return { x: position.x + lessonBasketShift, y: position.y };
+  };
+  const lessonNeneStartX = 760;
+  const lessonNeneFinalX = 640;
+  const lessonNeneBasketScale = 0.7;
+  const lessonNeneBasketTransform = x => `translate(${x},330) scale(${lessonNeneBasketScale}) translate(-100,-330)`;
+  const lessonNeneBasketGlobalPos = index => {
+    const position = lessonBasketPos(index);
+    return {
+      x: lessonNeneFinalX + (position.x - 100) * lessonNeneBasketScale,
+      y: 330 + (position.y - 330) * lessonNeneBasketScale
+    };
+  };
+
+  const lessonPerson = (x, id, options) => `<g id="${id}" transform="translate(${x},330) scale(1,${options.scaleY || 1})">
+    ${options.long ? `<path d="M-34 -184 Q-46 -130 -32 -112 L32 -112 Q46 -130 34 -184Z" fill="${options.hairColor}"/>` : ""}
+    <rect x="-11" y="-72" width="9" height="72" rx="4.5" fill="${options.pants}"/>
+    <rect x="2" y="-72" width="9" height="72" rx="4.5" fill="${options.pants}"/>
+    <ellipse cx="-7" cy="1" rx="9" ry="4" fill="#111"/>
+    <ellipse cx="7" cy="1" rx="9" ry="4" fill="#111"/>
+    <rect x="-26" y="-150" width="52" height="84" rx="18" fill="${options.shirt}"/>
+    <path d="M-24 -136 Q-40 -112 -40 -84" stroke="${options.shirt}" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M24 -136 Q40 -112 40 -84" stroke="${options.shirt}" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <circle cx="-40" cy="-82" r="6.5" fill="${options.skin}"/>
+    <circle cx="40" cy="-82" r="6.5" fill="${options.skin}"/>
+    <rect x="-6" y="-166" width="12" height="18" fill="${options.skin}"/>
+    <circle cx="0" cy="-182" r="28" fill="${options.skin}"/>
+    <path d="M-29 -186 Q-30 -212 0 -212 Q30 -212 29 -186 Q14 -199 0 -200 Q-14 -199 -29 -186Z" fill="${options.hairColor}"/>
+    ${options.scarf ? `<path d="M-31 -172 Q0 -196 31 -172 Q24 -184 0 -186 Q-24 -184 -31 -172Z" fill="${options.scarf}"/>` : ""}
+    <path id="${id}-brow-l" d="M-15 -192 Q-10 -195 -5 -191" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round" opacity="0"/>
+    <path id="${id}-brow-r" d="M5 -191 Q10 -195 15 -192" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round" opacity="0"/>
+    <circle id="${id}-eye-l" cx="-10" cy="-182" r="2.8" fill="#111"/>
+    <circle id="${id}-eye-r" cx="10" cy="-182" r="2.8" fill="#111"/>
+    <circle id="${id}-tear" cx="-14" cy="-174" r="3" fill="#7FA8D8" opacity="0"/>
+    <path id="${id}-mouth" d="M-6 -167 Q0 -162 6 -167" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <text x="0" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#D4A853">${options.name}</text>
+  </g>`;
+
+  const LESSON_PYTH_BODY = `
+  <polygon id="lesson-sqB" points="300,120 120,120 120,300 300,300" fill="rgba(95,175,158,.22)" stroke="#5FAF9E" stroke-width="3" transform="${lessonTf(210, 210, 0)}"/>
+  <polygon id="lesson-sqA" points="300,300 540,300 540,540 300,540" fill="rgba(212,168,83,.22)" stroke="#D4A853" stroke-width="3" transform="${lessonTf(420, 420, 0)}"/>
+  <polygon id="lesson-sqC" points="300,120 540,300 720,60 480,-120" fill="rgba(127,168,216,.22)" stroke="#7FA8D8" stroke-width="3" transform="${lessonTf(510, 90, 0)}"/>
+  <polygon id="lesson-tri-fill" points="300,300 540,300 300,120" fill="rgba(212,168,83,.14)" stroke="none" opacity="0"/>
+  <polygon id="lesson-tri" points="300,300 540,300 300,120" fill="none" stroke="#E8C57A" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+  <path id="lesson-ra" d="M300 280 L320 280 L320 300" fill="none" stroke="#E8C57A" stroke-width="2" opacity="0"/>
+  <text id="lesson-la" x="420" y="284" font-size="22" fill="#E8E6E1" text-anchor="middle" opacity="0">a = 4</text>
+  <text id="lesson-lb" x="312" y="214" font-size="22" fill="#E8E6E1" opacity="0">b = 3</text>
+  <text id="lesson-lc" x="400" y="250" font-size="22" fill="#E8C57A" text-anchor="middle" opacity="0">c = 5</text>
+  <text id="lesson-aB" x="210" y="218" font-size="24" font-weight="700" fill="#E8E6E1" text-anchor="middle" opacity="0">b² = 9</text>
+  <text id="lesson-aA" x="420" y="428" font-size="24" font-weight="700" fill="#E8E6E1" text-anchor="middle" opacity="0">a² = 16</text>
+  <text id="lesson-aC" x="510" y="98" font-size="24" font-weight="700" fill="#E8E6E1" text-anchor="middle" opacity="0">c² = 25</text>
+  <g id="lesson-fx"></g>`;
+
+  const LESSON_APPLE_BODY = `
+  <circle cx="700" cy="50" r="26" fill="#273041"/>
+  <rect x="0" y="330" width="800" height="130" fill="#1B2E23"/>
+  <path d="M0 330 Q200 318 400 330 T800 330 V336 H0Z" fill="#244132"/>
+  ${lessonPerson(420, "lesson-aydan", { name: "Aydan", skin: "#E3AC7F", shirt: "#7A5C36", pants: "#1D2A4A", hairColor: "#2E1D12", long: true })}
+  <g id="lesson-aydan-bubble" opacity="0" style="transition:opacity .25s ease">
+    <rect x="470" y="38" width="190" height="46" rx="18" fill="#E8E6E1" stroke="#D4A853" stroke-width="2"/>
+    <path d="M486 82 L464 106 L502 84Z" fill="#E8E6E1" stroke="#D4A853" stroke-width="2"/>
+    <text x="565" y="68" text-anchor="middle" font-size="15" font-weight="700" fill="#151515">Alma İstəyirəm!!</text>
+  </g>
+  ${lessonPerson(220, "lesson-valeh", { name: "Valeh", skin: "#CF9A6E", shirt: "#2E7D5B", pants: "#1D3A2F", hairColor: "#151515", scaleY: 1.2 })}
+  ${lessonPerson(lessonNeneStartX, "lesson-nene", { name: "Nənə", skin: "#D9B08C", shirt: "#6F5A7D", pants: "#3A3A4A", hairColor: "#9A9A9A", scarf: "#5B3A7A", scaleY: 0.92 })}
+  <g id="lesson-nene-basket" transform="${lessonNeneBasketTransform(lessonNeneStartX)}">
+    <path d="M34 268 L166 268 L152 334 Q100 342 48 334Z" fill="url(#lessonWicker)"/>
+    <path d="M40 292 L160 292 M44 312 L156 312" stroke="#5C3A1C" stroke-width="2" opacity=".5"/>
+    <g id="lesson-neneBAp"></g>
+    <rect x="28" y="258" width="144" height="14" rx="7" fill="#B07A3E"/>
+  </g>
+  <g id="lesson-basket" transform="translate(${lessonBasketShift},0)">
+    <path d="M34 268 L166 268 L152 334 Q100 342 48 334Z" fill="url(#lessonWicker)"/>
+    <path d="M40 292 L160 292 M44 312 L156 312" stroke="#5C3A1C" stroke-width="2" opacity=".5"/>
+    <g id="lesson-bAp"></g>
+    <rect x="28" y="258" width="144" height="14" rx="7" fill="#B07A3E"/>
+  </g>
+  <g id="lesson-fx"></g>`;
+
+  function lessonEl(tag, attrs, parent) {
+    const node = document.createElementNS(LESSON_NS, tag);
+    for (const key in attrs) node.setAttribute(key, attrs[key]);
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function lessonAnim(t, duration, fn) {
+    return new Promise((resolve, reject) => {
+      const start = performance.now();
+      const step = now => {
+        if (t !== lessonToken) {
+          reject(new LessonStop());
+          return;
+        }
+        const progress = Math.min(1, (now - start) / duration);
+        fn(lessonEase(progress));
+        if (progress < 1) requestAnimationFrame(step); else resolve();
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  function lessonWait(t, ms) {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => t === lessonToken ? resolve() : reject(new LessonStop()), ms);
+    });
+  }
+
+  function lessonFade(t, selectors, duration) {
+    const nodes = selectors.map(lessonQuery).filter(Boolean);
+    return lessonAnim(t, duration, q => nodes.forEach(node => node.setAttribute("opacity", q)));
+  }
+
+  function lessonGrow(t, selector, cx, cy, duration) {
+    const node = lessonQuery(selector);
+    if (!node) return Promise.resolve();
+    return lessonAnim(t, duration, q => node.setAttribute("transform", lessonTf(cx, cy, q)));
+  }
+
+  function lessonSay(text, math = "") {
+    lessonQuery(".lesson-caption").textContent = text;
+    lessonQuery(".lesson-math").textContent = math;
+  }
+
+  function lessonScene(viewBox, body) {
+    const stage = lessonQuery(".lesson-stage");
+    stage.setAttribute("viewBox", viewBox);
+    stage.innerHTML = LESSON_DEFS + body;
+  }
+
+  async function lessonPyth(t) {
+    lessonScene("-100 -150 1000 700", LESSON_PYTH_BODY);
+    lessonSay("Düzbucaqlı üçbucaq çəkirik. Düz bucaq C təpəsindədir.");
+    await lessonAnim(t, 1800, q => lessonQuery("#lesson-tri").setAttribute("stroke-dashoffset", 1 - q));
+    await lessonFade(t, ["#lesson-tri-fill"], 500);
+    await lessonWait(t, 400);
+
+    lessonSay("Düz bucaq qarşısındakı tərəf hipotenuzadır (c). Digər iki tərəf katetlərdir (a və b).");
+    await lessonFade(t, ["#lesson-ra", "#lesson-la", "#lesson-lb", "#lesson-lc"], 700);
+    await lessonWait(t, 1800);
+
+    lessonSay("Hər tərəf üzərində kvadrat qururuq. Kvadratın sahəsi tərəfin uzunluğunun kvadratına bərabərdir.");
+    await lessonGrow(t, "#lesson-sqB", 210, 210, 650);
+    await lessonFade(t, ["#lesson-aB"], 400);
+    await lessonGrow(t, "#lesson-sqA", 420, 420, 650);
+    await lessonFade(t, ["#lesson-aA"], 400);
+    await lessonGrow(t, "#lesson-sqC", 510, 90, 650);
+    await lessonFade(t, ["#lesson-aC"], 400);
+    await lessonWait(t, 1200);
+
+    lessonSay("Qayda: katetlərin kvadratları cəmi hipotenuzanın kvadratına bərabərdir.", "a² + b² = c²");
+    await lessonWait(t, 2800);
+
+    lessonSay("Ədədləri yerinə qoyuruq.", "4² + 3² = 16 + 9 = 25");
+    await lessonWait(t, 2400);
+
+    lessonSay("Kvadrat kökünü alsaq, c = 5 olur.", "c = √25 = 5");
+    await lessonWait(t, 2600);
+  }
+
+  async function lessonPutApple(t, instant = false) {
+    const index = lessonBasket.length;
+    const position = lessonBasketPos(index);
+    const color = lessonColorAt(index);
+    const node = lessonEl("use", { href: color }, lessonQuery("#lesson-bAp"));
+    lessonBasket.push({ node, color });
+    if (instant) {
+      node.setAttribute("transform", `translate(${position.x},${position.y}) scale(0.55)`);
+    } else {
+      await lessonAnim(t, 320, q => node.setAttribute("transform", `translate(${position.x},${position.y}) scale(${(0.55 * q).toFixed(3)})`));
+    }
+  }
+
+  function lessonTakeApple() {
+    const { node, color } = lessonBasket.pop();
+    node.remove();
+    return { position: lessonBasketGlobalPos(lessonBasket.length), color };
+  }
+
+  function lessonPutNeneApple(index) {
+    const position = lessonBasketPos(index);
+    const color = lessonColorAt(index);
+    const node = lessonEl("use", { href: color }, lessonQuery("#lesson-neneBAp"));
+    node.setAttribute("transform", `translate(${position.x},${position.y}) scale(0.55)`);
+    lessonNeneBasket.push({ node, color });
+  }
+
+  function lessonTakeNeneApple() {
+    const { node, color } = lessonNeneBasket.pop();
+    node.remove();
+    return { position: lessonNeneBasketGlobalPos(lessonNeneBasket.length), color };
+  }
+
+  function lessonSetMood(id, mood) {
+    const mouth = lessonQuery(`#${id}-mouth`);
+    if (!mouth) return;
+    const sad = mood === "sad";
+    mouth.setAttribute("d", sad ? "M-7 -164 Q0 -172 7 -164" : "M-6 -167 Q0 -162 6 -167");
+    lessonQuery(`#${id}-brow-l`).setAttribute("opacity", sad ? "1" : "0");
+    lessonQuery(`#${id}-brow-r`).setAttribute("opacity", sad ? "1" : "0");
+    lessonQuery(`#${id}-tear`).setAttribute("opacity", sad ? "1" : "0");
+    lessonQuery(`#${id}-eye-l`).setAttribute("r", sad ? "2.2" : "2.8");
+    lessonQuery(`#${id}-eye-r`).setAttribute("r", sad ? "2.2" : "2.8");
+    const bubble = lessonQuery("#lesson-aydan-bubble");
+    if (bubble) bubble.setAttribute("opacity", sad ? "1" : "0");
+  }
+
+  function lessonFlyApple(t, a, b, color, duration, lift, shrink) {
+    const node = lessonEl("use", { href: color }, lessonQuery("#lesson-fx"));
+    const middleX = (a.x + b.x) / 2;
+    const middleY = Math.min(a.y, b.y) - lift;
+    return lessonAnim(t, duration, q => {
+      const x = (1 - q) * (1 - q) * a.x + 2 * (1 - q) * q * middleX + q * q * b.x;
+      const y = (1 - q) * (1 - q) * a.y + 2 * (1 - q) * q * middleY + q * q * b.y;
+      const scale = shrink
+        ? 0.8 * (1 - Math.pow(Math.max(0, (q - 0.6) / 0.4), 1.5))
+        : 0.8 + 0.08 * Math.sin(Math.PI * q);
+      node.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${scale.toFixed(3)})`);
+    }).finally(() => node.remove());
+  }
+
+  function lessonPopText(t, x, y, text, color) {
+    const node = lessonEl("text", { x, y, "text-anchor": "middle", "font-size": 20, "font-weight": 700, fill: color }, lessonQuery("#lesson-fx"));
+    node.textContent = text;
+    lessonAnim(t, 900, q => {
+      node.setAttribute("y", y - 30 * q);
+      node.setAttribute("opacity", 1 - q);
+    }).catch(() => {}).finally(() => node.remove());
+  }
+
+  function lessonConfetti(t) {
+    const colors = ["#D94A3F", "#D4A853", "#5FAF9E", "#7FA8D8", "#A77FD6"];
+    for (let index = 0; index < 40; index += 1) {
+      const node = lessonEl("rect", { width: 7, height: 11, fill: colors[index % colors.length] }, lessonQuery("#lesson-fx"));
+      const x0 = lessonRand(20, 780);
+      const dx = lessonRand(-60, 60);
+      const duration = lessonRand(2200, 3000);
+      node.setAttribute("transform", `translate(${x0},-40)`);
+      setTimeout(() => {
+        if (t !== lessonToken) {
+          node.remove();
+          return;
+        }
+        lessonAnim(t, duration, q => node.setAttribute("transform", `translate(${x0 + dx * q},${-40 + 520 * q}) rotate(${720 * q})`))
+          .catch(() => {}).finally(() => node.remove());
+      }, lessonRand(0, 700));
+    }
+  }
+
+  async function lessonApples(t) {
+    const { A, g, e, h, left, fin } = lessonProblem;
+    lessonScene("0 -10 800 460", LESSON_APPLE_BODY);
+    lessonBasket = [];
+    lessonNeneBasket = [];
+    for (let index = 0; index < h; index += 1) lessonPutNeneApple(index);
+
+    lessonSay(`Aydanın ${A} alması var.`, `Aydan: ${A} alma`);
+    for (let index = 0; index < A; index += 1) await lessonPutApple(t, true);
+    await lessonWait(t, 1200);
+
+    lessonSay(`Aydan ${g} almanı Valehə verir.`, `${A} − ${g} = ${A - g}`);
+    for (let index = 0; index < g; index += 1) {
+      const { position, color } = lessonTakeApple();
+      await lessonFlyApple(t, position, { x: 220, y: 236 }, color, 850, 120, false);
+      lessonPopText(t, 220, 190, "+1", "#7FD39A");
+      await lessonWait(t, 350);
+    }
+    await lessonWait(t, 400);
+
+    lessonSay(`Aydan ${e} almanı yeyir.`, `${A - g} − ${e} = ${left}`);
+    for (let index = 0; index < e; index += 1) {
+      const { position, color } = lessonTakeApple();
+      await lessonFlyApple(t, position, { x: 420, y: 162 }, color, 800, 80, true);
+      lessonPopText(t, 420, 120, "nam!", "#FFB86B");
+      await lessonWait(t, 450);
+    }
+    await lessonWait(t, 500);
+    lessonSetMood("lesson-aydan", "sad");
+    await lessonWait(t, 900);
+
+    lessonSay(`Nənə gəlir və Aydana ${h} alma verir.`, `${left} + ${h} = ${left + h}`);
+    await lessonAnim(t, 1500, q => {
+      const x = lessonNeneStartX + (lessonNeneFinalX - lessonNeneStartX) * q;
+      lessonQuery("#lesson-nene").setAttribute("transform", `translate(${x},330) scale(1,0.92)`);
+      lessonQuery("#lesson-nene-basket").setAttribute("transform", lessonNeneBasketTransform(x));
+    });
+    for (let index = 0; index < h; index += 1) {
+      const { position, color } = lessonTakeNeneApple();
+      const target = lessonBasketGlobalPos(lessonBasket.length);
+      await lessonFlyApple(t, position, target, color, 850, 150, false);
+      await lessonPutApple(t);
+      if (index === 0) lessonSetMood("lesson-aydan", "happy");
+      lessonPopText(t, target.x, target.y - 26, "+1", "#7FD39A");
+      await lessonWait(t, 300);
+    }
+    await lessonWait(t, 500);
+
+    lessonSay("Aydanın neçə alması olacaq?", `${A} − ${g} − ${e} + ${h} = ?`);
+    await lessonWait(t, 2400);
+
+    lessonSay(`Cavab: Aydanın ${fin} alması olacaq!`, `${A} − ${g} − ${e} + ${h} = ${fin}`);
+    lessonConfetti(t);
+  }
+
+  function lessonMakeProblem(A, g, e, h) {
+    return { A, g, e, h, left: A - g - e, fin: A - g - e + h };
+  }
+
+  function lessonRunScene(which) {
+    const t = ++lessonToken;
+    (async () => {
+      try {
+        if (which === "pyth") {
+          await lessonPyth(t);
+          await lessonWait(t, 1200);
+        }
+        // Pifaqor bitəndən sonra alma məsələsi gəlir
+        await lessonApples(t);
+      } catch (error) {
+        if (!(error instanceof LessonStop)) console.error(error);
+      }
+    })();
+  }
+
+  lessonProblem = lessonMakeProblem(8, 2, 4, 6);
+  lessonRunScene("pyth");
+}

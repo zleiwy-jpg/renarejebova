@@ -1,16 +1,18 @@
 param(
-  [int]$Port = 8001
+  [int]$Port = 8001,
+  [string]$ListenAddress = "127.0.0.1"
 )
 
 $ErrorActionPreference = "Stop"
 $root = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot ".."))
-$prefix = "http://127.0.0.1:$Port/"
+$prefix = "http://${ListenAddress}:$Port/"
 $redirects = @{
   "/index.html" = "/"
   "/admin" = "/admin/"
   "/admin/index.html" = "/admin/"
   "/hell-et" = "/pages/hell-et.html"
   "/movzular" = "/pages/movzular.html"
+  "/materiallar" = "/pages/materiallar.html"
   "/oyunlar" = "/pages/oyunlar.html"
   "/sinaq" = "/pages/sinaq.html"
   "/haqqimda" = "/pages/haqqimda.html"
@@ -25,11 +27,17 @@ $listener = [System.Net.HttpListener]::new()
 $listener.Prefixes.Add($prefix)
 
 function Write-Response($response, [int]$statusCode, [string]$contentType, [byte[]]$bytes) {
-  $response.StatusCode = $statusCode
-  $response.ContentType = $contentType
-  $response.ContentLength64 = $bytes.Length
-  $response.OutputStream.Write($bytes, 0, $bytes.Length)
-  $response.Close()
+  try {
+    $response.StatusCode = $statusCode
+    $response.ContentType = $contentType
+    $response.ContentLength64 = $bytes.Length
+    $response.OutputStream.Write($bytes, 0, $bytes.Length)
+    $response.Close()
+  } catch {
+    # The browser dropped the connection (page closed, phone lost signal). Keep serving others.
+    Write-Warning "Response was not delivered: $($_.Exception.Message)"
+    try { $response.Abort() } catch {}
+  }
 }
 
 function Write-Json($response, [int]$statusCode, $value) {
@@ -57,6 +65,7 @@ function Get-StaticContentType([string]$extension) {
     ".jpg" { return "image/jpeg" }
     ".jpeg" { return "image/jpeg" }
     ".webp" { return "image/webp" }
+    ".pdf" { return "application/pdf" }
     default { return "application/octet-stream" }
   }
 }

@@ -1,0 +1,99 @@
+/* ---------- "Haqqımda" mətninin altındakı göstəricilər ---------- */
+.about-copy .about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  max-width: none;
+  margin: 28px 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(232, 230, 225, 0.16);
+  list-style: none;
+  text-align: left;
+}
+
+.about-copy .stat-item {
+  padding: 22px 16px 0;
+}
+
+.about-copy .stat-item:first-child {
+  padding-left: 0;
+}
+
+.about-copy .stat-item + .stat-item {
+  border-left: 1px solid rgba(232, 230, 225, 0.11);
+}
+
+.about-copy .stat-item p.stat-number {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0 0 10px;
+  color: var(--text);
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.about-copy .stat-number strong {
+  font-size: clamp(32px, 3.6vw, 46px);
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.about-copy .stat-number span {
+  color: var(--gold-bright);
+  font-size: 16px;
+}
+
+.about-copy .stat-item h3 {
+  margin: 0 0 4px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.about-copy .stat-item p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .about-copy .stat-item {
+    padding: 18px 10px 0;
+  }
+
+  .about-copy .stat-item:first-child {
+    padding-left: 0;
+  }
+
+  .about-copy .stat-number strong {
+    font-size: clamp(28px, 9vw, 40px);
+  }
+
+  .about-copy .stat-number span {
+    font-size: 13px;
+  }
+
+  .about-copy .stat-item h3 {
+    font-size: 12.5px;
+  }
+
+  .about-copy .stat-item p {
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 360px) {
+  .about-copy .stat-item {
+    padding-right: 4px;
+    padding-left: 6px;
+  }
+
+  .about-copy .stat-item h3 {
+    font-size: 11px;
+    letter-spacing: -0.3px;
+  }
+}

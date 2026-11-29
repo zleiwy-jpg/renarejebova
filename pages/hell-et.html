@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@700&family=Poppins:wght@800&family=STIX+Two+Math&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="../assets/img/nav_logo.png" fetchpriority="high">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/sinaq.css">
   <link rel="stylesheet" href="../assets/css/theme.css">
@@ -16,26 +17,26 @@
   <link rel="stylesheet" href="../assets/css/mix.css">
   <link rel="stylesheet" href="../assets/css/typography.css">
   <link rel="stylesheet" href="../assets/css/visual.css">
-  <link rel="stylesheet" href="../assets/css/preloader.css?v=8">
-  <link rel="stylesheet" href="../assets/css/ranking.css?v=3">
+  <link rel="stylesheet" href="../assets/css/cabinet.css?v=3">
+  <link rel="stylesheet" href="../assets/css/background.css">
+  <link rel="stylesheet" href="../assets/css/materials.css">
+  <link rel="stylesheet" href="../assets/css/mobile.css">
+  <link rel="stylesheet" href="../assets/css/footer.css">
 </head>
 <body>
-  <script src="../assets/js/preloader.js?v=8"></script>
-    <script src="../assets/js/ranking.js?v=3" defer></script>
-<div class="page-glow page-glow-one"></div>
-  <div class="page-glow page-glow-two"></div>
   <header class="topbar">
     <a class="brand" href="../index.html" aria-label="Rəna Rəcəbova.az ana səhifə"><img class="brand-logo" src="../assets/img/nav_logo.png" alt="Rəna Rəcəbova.az"></a>
     <nav class="main-nav" aria-label="Əsas menyu">
       <a class="nav-link" href="../index.html">Ana səhifə</a>
       <a class="nav-link active" href="hell-et.html" aria-current="page">Həll et</a>
       <a class="nav-link" href="movzular.html">Mövzular</a>
+      <a class="nav-link" href="materiallar.html">Materiallar</a>
       <a class="nav-link" href="oyunlar.html">Oyunlar</a>
       <a class="nav-link" href="sinaq.html">Online sınaq</a>
       <a class="nav-link" href="haqqimda.html">Haqqımda</a>
       <a class="nav-link nav-wa" href="elaqe.html">Əlaqə</a>
     </nav>
-    <a class="dashboard-open" href="../index.html?login=1"><span aria-hidden="true">∑</span> Daxil ol</a>
+    <a class="dashboard-open" href="../index.html?login=1" title="Şəxsi Kabinet"><span class="cabinet-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"></path></svg></span><span class="cabinet-label">Şəxsi Kabinet</span></a>
     <button class="menu-toggle" type="button" aria-label="Menyunu aç" aria-expanded="false"><span></span><span></span></button>
   </header>
 
@@ -48,9 +49,9 @@
         <div class="input-panel">
           <div class="panel-topline"><span class="panel-title">Məsələn</span><span class="step-counter">01 <span>/ 02</span></span></div>
           <div class="mode-tabs" role="tablist" aria-label="Məsələ daxil etmə üsulu">
-            <button class="mode-tab selected" type="button" role="tab" aria-selected="true" data-mode="type"><span class="tab-icon">⌨</span> Yaz</button>
-            <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="draw"><span class="tab-icon">✎</span> Lövhədə çək</button>
-            <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="upload"><span class="tab-icon">↥</span> Şəkil yüklə</button>
+            <button class="mode-tab selected" type="button" role="tab" aria-selected="true" data-mode="type">Yaz</button>
+            <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="draw">Lövhədə çək</button>
+            <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="upload">Şəkil yüklə</button>
           </div>
           <div class="mode-content active" data-content="type">
             <label class="sr-only" for="problem-input">Riyaziyyat məsələnizi yazın</label>
@@ -60,25 +61,25 @@
             <div class="draw-toolbar"><span>Burada yaz və ya çək</span><button class="clear-canvas" type="button">Təmizlə</button></div>
             <canvas class="drawing-canvas" aria-label="Məsələni çəkmək üçün rəsm sahəsi"></canvas>
             <div class="input-hint">Barmağınla və ya siçanla yaz. Mətn tanınması üçün «Yazını tanı» düyməsinə bas.</div>
-            <button class="recognize-button draw-recognize" type="button">✧ &nbsp;Yazını tanı</button>
+            <button class="recognize-button draw-recognize" type="button">Yazını tanı</button>
           </div>
           <div class="mode-content" data-content="upload">
             <label class="upload-zone" for="image-input">
               <input id="image-input" type="file" accept="image/*">
-              <span class="upload-icon">↥</span><strong>Şəkli bura at və ya <u>seç</u></strong>
+              <strong>Şəkli bura at və ya <u>seç</u></strong>
               <span class="upload-sub">JPG, PNG və ya WEBP · Maksimum 10 MB</span>
             </label>
             <div class="image-preview" hidden><img alt="Yüklənmiş məsələ şəkli"><button type="button" class="remove-image" aria-label="Şəkli sil">×</button></div>
             <div class="input-hint">Aydın, işıqlı şəkil daha yaxşı nəticə verir.</div>
-            <button class="recognize-button image-recognize" type="button" hidden>✧ &nbsp;Şəkildəki yazını tanı</button>
+            <button class="recognize-button image-recognize" type="button" hidden>Şəkildəki yazını tanı</button>
           </div>
           <div class="inline-error" role="alert" hidden></div>
           <div class="solve-row"><button type="button" class="solve-button">Həll yolunu göstər <span>→</span></button></div>
         </div>
         <div class="result-panel" aria-live="polite">
-          <div class="result-topline"><div><span class="result-icon">✳</span><span class="panel-title">Həll addımları</span></div><span class="ready-badge"><i></i> HAZIRDIR</span></div>
+          <div class="result-topline"><div><span class="result-icon">✓</span><span class="panel-title">Həll addımları</span></div><span class="ready-badge"><i></i> HAZIRDIR</span></div>
           <div class="result-body">
-            <div class="empty-state"><div class="empty-illustration"><div class="empty-orbit"></div><span>∑</span><i>✦</i><b>＋</b></div><h3>Həll burada canlanacaq</h3><p>Məsələni daxil et və hər addımın<br>qrafiklə necə açıldığını izlə.</p><div class="empty-line"></div><div class="empty-line short"></div></div>
+            <div class="empty-state"><p>Həll addımları burada görünəcək.</p></div>
             <div class="solution-state" hidden>
               <div class="solution-problem"><span class="mini-label">SƏNİN MƏSƏLƏN</span><strong></strong></div>
               <div class="steps-list"></div>
@@ -94,23 +95,57 @@
     <section class="how-section" id="nece-isleyir">
       <div class="how-heading"><div class="eyebrow section-eyebrow"><span class="eyebrow-dot"></span> SADƏ, AŞKAR, ADDIM-ADDIM</div><h2>Başa düşmək üçün<br><span>üç kiçik addım.</span></h2></div>
       <div class="how-cards">
-        <article class="how-card"><span class="card-number">01</span><div class="how-icon">⌨</div><h3>Məsələni göndər</h3><p>Yaz, lövhədə çək və ya şəklini əlavə et. Başlamaq üçün sənə uyğun olan yolu seç.</p></article>
+        <article class="how-card"><span class="card-number">01</span><div class="how-icon">Yaz</div><h3>Məsələni göndər</h3><p>Yaz, lövhədə çək və ya şəklini əlavə et. Başlamaq üçün sənə uyğun olan yolu seç.</p></article>
         <article class="how-card"><span class="card-number">02</span><div class="how-icon purple">◌</div><h3>Həllin gedişini izlə</h3><p>Hər addım ardıcıllıqla açılır. Düsturlar və qrafiklər mövzunu göz önünə gətirir.</p></article>
-        <article class="how-card"><span class="card-number">03</span><div class="how-icon mint">✳</div><h3>Özün də həll et</h3><p>Sadəcə cavabı görmə — hər addımın məntiqini anla və növbəti məsələyə hazır ol.</p></article>
+        <article class="how-card"><span class="card-number">03</span><div class="how-icon mint">✓</div><h3>Özün də həll et</h3><p>Sadəcə cavabı görmə — hər addımın məntiqini anla və növbəti məsələyə hazır ol.</p></article>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <a class="brand footer-brand" href="../index.html" aria-label="Rəna Rəcəbova.az ana səhifə"><img class="brand-logo" src="../assets/img/nav_logo.png" alt="Rəna Rəcəbova.az"></a>
-    <span>Riyaziyyatı anlamaq üçün yeni bir yol.</span>
-    <a class="contact-button" href="https://wa.me/994707160585" target="_blank" rel="noopener noreferrer">WhatsApp ilə yaz</a>
-    <span>© 2026 Rəna Rəcəbova.az</span>
+  <footer class="site-footer">
+    <div class="site-footer-inner site-footer-columns">
+      <div class="site-footer-brand">
+        <a class="site-footer-logo" href="../index.html" aria-label="Rəna Rəcəbova.az ana səhifə"><img src="../assets/img/nav_logo.png" alt="Rəna Rəcəbova.az"></a>
+        <p class="site-footer-about">Riyaziyyatı anlamaq üçün yeni bir yol. 5–11-ci siniflər üçün mövzular, sınaqlar və oyunlar.</p>
+      </div>
+      <nav aria-label="Alt menyu">
+        <h2>Bölmələr</h2>
+        <ul class="site-footer-links">
+          <li><a href="../index.html">Ana səhifə</a></li>
+          <li><a href="hell-et.html">Həll et</a></li>
+          <li><a href="movzular.html">Mövzular</a></li>
+          <li><a href="materiallar.html">Materiallar</a></li>
+          <li><a href="oyunlar.html">Oyunlar</a></li>
+          <li><a href="sinaq.html">Online sınaq</a></li>
+          <li><a href="haqqimda.html">Haqqımda</a></li>
+          <li><a href="elaqe.html">Əlaqə</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Əlaqə</h2>
+        <a class="site-footer-phone" href="https://wa.me/994707160585" target="_blank" rel="noopener noreferrer">+994 70 716 05 85</a>
+        <p class="site-footer-note">WhatsApp ilə yazın</p>
+        <div class="site-footer-socials">
+            <a class="is-instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+            <a class="is-tiktok" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+            <a class="is-whatsapp" href="https://wa.me/994707160585" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6a12 12 0 0 0 5.9 1.5h.1c6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.7-8.4ZM12.1 21.8h-.1a9.9 9.9 0 0 1-5.1-1.4l-.4-.2-3.7 1 1-3.6-.3-.4a9.8 9.8 0 0 1-1.5-5.2c0-5.500 4.500-10 10-10 2.700 0 5.200 1.100 7.100 2.900a10 10 0 0 1 2.900 7.100c0 5.300-4.400 9.800-9.900 9.800Zm5.500-7.400c-.3-.1-1.700-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.8.9-.9 1.100-.2.2-.3.2-.6.1-.3-.1-1.200-.4-2.300-1.400-.9-.8-1.400-1.700-1.600-2-.2-.3 0-.4.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.600-.9-2.200-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.400s1 2.800 1.100 3c.1.2 2 3.100 4.800 4.300.7.3 1.200.5 1.600.6.7.2 1.300.2 1.800.1.6-.1 1.700-.7 1.900-1.400.2-.7.2-1.300.1-1.400-.1-.1-.3-.2-.6-.3Z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer-inner">
+      <div class="site-footer-bottom">
+        <p>© 2026 Rəna Rəcəbova.az</p>
+        <nav aria-label="Əlavə keçidlər">
+          <a href="mexfilik.html">Məxfilik siyasəti</a>
+        </nav>
+      </div>
+    </div>
   </footer>
   <script src="../assets/js/data-store.js"></script>
   <script src="../assets/js/script.js"></script>
   <script src="../assets/js/site-nav.js"></script>
   <script src="../assets/js/chat.js"></script>
+  <script src="../assets/js/background.js"></script>
 </body>
 </html>
 

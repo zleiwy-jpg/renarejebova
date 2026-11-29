@@ -1,0 +1,229 @@
+/* ---------- Tədris materialları ---------- */
+.materials {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 64px 24px 88px;
+}
+
+.materials-kicker {
+  margin: 0 0 12px;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.materials-title {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -1px;
+}
+
+.materials-intro {
+  max-width: 520px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.materials-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-top: 32px;
+  border-bottom: 1px solid rgba(232, 230, 225, 0.18);
+}
+
+.materials-filters button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  background: transparent;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.materials-filters button:hover {
+  color: var(--text);
+}
+
+.materials-filters button[aria-pressed="true"] {
+  border-bottom-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+.materials-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.material {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 4px;
+  border-bottom: 1px solid rgba(232, 230, 225, 0.11);
+}
+
+.material-badge {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: end center;
+  width: 44px;
+  height: 54px;
+  padding-bottom: 8px;
+  border: 1px solid rgba(232, 230, 225, 0.22);
+  border-radius: 4px 14px 4px 4px;
+  color: var(--gold-bright);
+  background: var(--bg-elevated);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.material-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.material-title {
+  margin: 0 0 4px;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.material-meta {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.material-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.material-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 84px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.material-actions .material-open {
+  color: var(--btn-primary-text);
+  background: var(--gold);
+}
+
+.material-actions .material-open:hover {
+  background: var(--gold-bright);
+}
+
+.material-actions .material-download {
+  border: 1px solid rgba(232, 230, 225, 0.22);
+  color: var(--text);
+}
+
+.material-actions .material-download:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+.materials-empty {
+  margin-top: 24px;
+  padding: 48px 24px;
+  border: 1px dashed rgba(232, 230, 225, 0.22);
+  border-radius: 10px;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  font-size: 14px;
+  text-align: center;
+}
+
+.materials-empty p {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .materials {
+    padding: 40px 16px 64px;
+  }
+
+  .material {
+    flex-wrap: wrap;
+  }
+
+  .material-actions {
+    width: 100%;
+  }
+
+  .material-actions a {
+    flex: 1;
+  }
+}
+
+/* Menyuya yeni bənd əlavə olundu: orta enlərdə sığsın */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .topbar .main-nav {
+    gap: 12px;
+  }
+
+  .topbar .main-nav .nav-link {
+    font-size: 12px !important;
+    white-space: nowrap;
+  }
+
+  .topbar .main-nav .nav-link.nav-wa,
+  .topbar .main-nav .nav-button-about {
+    padding: 8px 10px !important;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 960px) {
+  .topbar .brand-logo {
+    width: 120px;
+  }
+
+  .topbar .main-nav {
+    gap: 8px;
+  }
+
+  .topbar .main-nav .nav-link {
+    font-size: 11px !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+
+  .topbar .main-nav .nav-link.nav-wa,
+  .topbar .main-nav .nav-button-about {
+    padding: 6px !important;
+  }
+}
+
+@media (min-width: 1101px) and (max-width: 1300px) {
+  .topbar .main-nav {
+    gap: 14px;
+  }
+
+  .topbar .main-nav .nav-link {
+    white-space: nowrap;
+    font-size: 12px !important;
+  }
+
+  .topbar .main-nav .nav-link.nav-wa,
+  .topbar .main-nav .nav-button-about {
+    padding: 8px 10px !important;
+  }
+}

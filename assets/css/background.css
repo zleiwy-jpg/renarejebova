@@ -1,0 +1,42 @@
+/* Canlı fon (assets/js/background.js) */
+html {
+  background-color: var(--bg);
+}
+
+/* body şəffaf olmalıdır ki, arxadakı kətan görünsün */
+body {
+  background-color: transparent !important;
+}
+
+.site-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* yuxarı menyunun arxasında fon görünməsin, aşağıya doğru yumşaq açılsın */
+  -webkit-mask-image: linear-gradient(transparent 72px, #000 150px);
+  mask-image: linear-gradient(transparent 72px, #000 150px);
+}
+
+/* "Əlaqə" səhifəsinin köhnə tor və parıltıları yeni fonla üst-üstə düşməsin */
+.mix-sec {
+  border-color: transparent;
+}
+
+.mix-sec::before,
+.mix-sec::after {
+  content: none;
+}
+
+@media print {
+  .site-background {
+    display: none;
+  }
+}
+
+/* animasiya pəncərəsinin arxasından fon xətləri keçməsin */
+.hero-player {
+  background: var(--bg);
+}
