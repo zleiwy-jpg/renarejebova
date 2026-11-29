@@ -9,6 +9,7 @@
   async function request(action, data) {
     const url = new URL(api);
     url.searchParams.set("action", action);
+    if (data !== undefined && !(await available)) throw new Error("Server hazırda əlçatan deyil.");
     const response = await fetch(url, data === undefined
       ? { cache: "no-store" }
       : { method: "POST", headers: { "Content-Type": "application/json", "X-Rena": "1" }, body: JSON.stringify(data), keepalive: true });
@@ -42,7 +43,7 @@
     ["rena.admin.db.v1", "rena.github.token", "rena.github.autoSync"].forEach(key => localStorage.removeItem(key));
   } catch (error) {}
 
-  // Server varsa <html> elementinə "has-server" sinfi əlavə olunur (qeydiyyat düyməsi onunla görünür).
+  // Server varsa <html> elementinə "has-server" sinfi əlavə olunur (məxfilik mətni buna görə dəyişir).
   const available = location.protocol.startsWith("http")
     ? request("me").then(() => true, () => false)
     : Promise.resolve(false);
